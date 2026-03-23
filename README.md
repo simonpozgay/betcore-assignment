@@ -29,7 +29,7 @@ Cílem tohoto úkolu je navrhnout vnitřní strukturu (objektový model) systém
     ale s relativním pořadím: Víme historii kurzů u zápasu a víme, který kurz byl platný v době podání sázky.
     
 - Aplikace bude **spustitelná z příkazového řádku**:
-  - Po spuštění vytvoří základní skupinu na MS v hokeji se šesti týmy. 
+  - Po spuštění vytvoří základní skupinu na MS v hokeji s osmi týmy. 
   - Nastaví možnost sázet na pořadí ve skupině. Vypíše 3 různé kurzy: Jeden před začátkem turnaje, druhé dva v průběhu.
   - Nechá vsadit 2 sázející. Oba vsadí před začátkem turnaje (tj. na první kurz), druhý pak podá další sázku v průběhu (na druhý kurz).
   - Zaznamená výsledky zápasů, vypíše celkové pořadí týmů.
