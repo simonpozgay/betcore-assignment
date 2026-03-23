@@ -33,7 +33,7 @@ Cílem tohoto úkolu je navrhnout vnitřní strukturu (objektový model) systém
   - Nastaví možnost sázet na pořadí ve skupině. Vypíše 3 různé kurzy: Jeden před začátkem turnaje, druhé dva v průběhu.
   - Nechá vsadit 2 sázející. Oba vsadí před začátkem turnaje (tj. na první kurz), druhý pak podá další sázku v průběhu (na druhý kurz).
   - Zaznamená výsledky zápasů, vypíše celkové pořadí týmů.
-  - **BONUS:** Na základě výsledků bojů v základní skupině vytvoří aplikace postupového pavouka, kde bude hrát první s posledním, druhý s předposledním a třetí se čtvrtým (pro jednoduchost nebudeme vytvářet a míchat několik skupin), zaznamená výsledky a vypíše pořadí prvních 4 týmů.
+  - **BONUS:** Na základě výsledků bojů v základní skupině vytvoří aplikace postupového pavouka, kde bude hrát první s posledním, druhý s předposledním atd. (pro jednoduchost nebudeme vytvářet a míchat několik skupin), zaznamená výsledky a vypíše pořadí prvních 4 týmů.
   - Týmy, závodníci, kurzy apod. budou definování přímo v kódu aplikace. Nebudou se tedy číst ze souboru ani databáze. Je ale nutné, aby data byla do kódu integrována přehledně s možností snadné modifikace.
 
   
