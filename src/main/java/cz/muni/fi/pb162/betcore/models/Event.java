@@ -3,7 +3,7 @@ package cz.muni.fi.pb162.betcore.models;
 import java.util.*;
 
 
-public class Event {
+public abstract class Event {
     private final String name;
     private EventStatus status;
     private final List<Participant> participants;
