@@ -16,10 +16,6 @@ public abstract class Event {
         this.participants = participants;
     }
 
-    protected Event(String name) {
-        this(name, new ArrayList<Participant>());
-    }
-
     public String getName() {
         return name;
     }
@@ -34,10 +30,6 @@ public abstract class Event {
 
     public List<Participant> getParticipants() {
         return Collections.unmodifiableList(participants);
-    }
-
-    public void addParticipant(Participant participant) {
-        participants.add(participant);
     }
 
     public Set<Bet> getAllBets() {
