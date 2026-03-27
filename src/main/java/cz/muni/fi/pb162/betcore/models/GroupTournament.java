@@ -5,9 +5,11 @@ import java.util.*;
 
 public class GroupTournament extends Event {
     private final Set<Match> allMatches;
+    private final ScoringFormat scoringFormat;
 
-    public GroupTournament(String name, List<Participant> participants, boolean allowsDraw) {
+    public GroupTournament(String name, List<Participant> participants, boolean allowsDraw, ScoringFormat scoringFormat) {
         super(name, participants);
+        this.scoringFormat = scoringFormat;
         allMatches = new HashSet<Match>();
         generateAllMatches(allowsDraw);
     }
@@ -20,7 +22,7 @@ public class GroupTournament extends Event {
             for (int participant2Index = participant1Index; participant2Index < allParticipants.size(); ++participant2Index) {
                 Match matchToAdd = new Match(allParticipants.get(participant1Index),
                                              allParticipants.get(participant2Index),
-                                             allowsDraw);
+                                             allowsDraw, scoringFormat);
                 allMatches.add(matchToAdd);
             }
         }

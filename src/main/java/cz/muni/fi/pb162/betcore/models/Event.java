@@ -39,4 +39,6 @@ public abstract class Event {
     public void addBet(Bet bet) {
         allBets.add(bet);
     }
+
+    public abstract void getResults();
 }
