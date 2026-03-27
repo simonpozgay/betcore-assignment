@@ -1,6 +1,7 @@
 package cz.muni.fi.pb162.betcore.models;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -26,13 +27,15 @@ public class Match extends Event{
 
     public void getResults() {
         int winner = RandomUtil.RANDOM.nextInt(allowsDraw ? 0 : 1, 3);
-        List<Participant> participants = getParticipants();
         if (winner == 0) {
             participants.getFirst().addScore(scoringFormat.getDrawScore());
             participants.get(1).addScore(scoringFormat.getDrawScore());
         } else {
-            participants.get(winner - 1).addScore(scoringFormat.getWinScore());
-            participants.get(winner % 2).addScore(scoringFormat.getLossScore());
+            if (winner == 2) {
+                Collections.swap(participants, 0, 1);
+            }
+            participants.getFirst().addScore(scoringFormat.getWinScore());
+            participants.get(1).addScore(scoringFormat.getLossScore());
         }
     }
 }
