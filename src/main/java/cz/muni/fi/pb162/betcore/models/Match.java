@@ -25,6 +25,7 @@ public class Match extends Event{
         return scoringFormat;
     }
 
+    //TODO: update after implementing Comparable participants
     public void getResults() {
         int winner = RandomUtil.RANDOM.nextInt(allowsDraw ? 0 : 1, 3);
         if (winner == 0) {

@@ -28,7 +28,9 @@ public class GroupTournament extends Event {
         }
     }
 
-    public Set<Match> getAllMatches() {
+    private Set<Match> getAllMatches() {
         return Collections.unmodifiableSet(allMatches);
     }
+
+    public void getResults(); //TODO: Issue #8 (needs additional participant implementation)
 }
