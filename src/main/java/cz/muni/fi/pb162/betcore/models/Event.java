@@ -6,7 +6,7 @@ import java.util.*;
 public abstract class Event {
     private final String name;
     private EventStatus status;
-    private final List<Participant> participants;
+    protected final List<Participant> participants;
     private final Set<Bet> allBets;
 
     protected Event(String name, List<Participant> participants) {
