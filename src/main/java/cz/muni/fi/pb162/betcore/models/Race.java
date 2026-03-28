@@ -14,5 +14,6 @@ public class Race extends Event{
         for (int index = 0; index < participants.size(); ++index) {
             participants.get(index).addScore(participants.size() - index);
         }
+        setStatus(EventStatus.FINISHED);
     }
 }

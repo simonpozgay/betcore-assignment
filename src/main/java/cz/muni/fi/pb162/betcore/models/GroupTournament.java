@@ -37,5 +37,6 @@ public class GroupTournament extends Event {
             match.getResults();
         }
         participants.sort();
+        setStatus(EventStatus.FINISHED);
     }
 }
