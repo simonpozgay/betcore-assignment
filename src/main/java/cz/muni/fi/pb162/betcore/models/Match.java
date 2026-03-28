@@ -25,18 +25,20 @@ public class Match extends Event{
         return scoringFormat;
     }
 
-    //TODO: update after implementing Comparable participants
     public void getResults() {
         int winner = RandomUtil.RANDOM.nextInt(allowsDraw ? 0 : 1, 3);
+        int firstAdd, secondAdd;
         if (winner == 0) {
-            participants.getFirst().addScore(scoringFormat.getDrawScore());
-            participants.get(1).addScore(scoringFormat.getDrawScore());
+            firstAdd = scoringFormat.getDrawScore();
+            secondAdd = firstAdd;
         } else {
-            if (winner == 2) {
-                Collections.swap(participants, 0, 1);
-            }
-            participants.getFirst().addScore(scoringFormat.getWinScore());
-            participants.get(1).addScore(scoringFormat.getLossScore());
+            firstAdd = winner == 1 ? getScoringFormat().getWinScore() : getScoringFormat().getLossScore();
+            secondAdd = winner == 2 ? getScoringFormat().getWinScore() : getScoringFormat().getLossScore();
         }
+
+        participants.getFirst().addScore(firstAdd);
+        participants.get(1).addScore(secondAdd);
+
+        participants.sort();
     }
 }
