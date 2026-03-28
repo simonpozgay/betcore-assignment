@@ -32,5 +32,10 @@ public class GroupTournament extends Event {
         return Collections.unmodifiableSet(allMatches);
     }
 
-    public void getResults(); //TODO: Issue #8 (needs additional participant implementation)
+    public void getResults() {
+        for (Match match : allMatches) {
+            match.getResults();
+        }
+        participants.sort();
+    }
 }
