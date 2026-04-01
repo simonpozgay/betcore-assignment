@@ -19,11 +19,12 @@ public class Team extends Participant {
 
     @Override
     public boolean equals(Object obj) {
-        boolean parentEquals = super.equals(obj);
-        if (!parentEquals) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj) || !(obj instanceof Team team)) {
             return false;
         }
-        Team team = (Team) obj;
         return players.equals(team.getPlayers());
     }
 
