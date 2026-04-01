@@ -1,6 +1,9 @@
 package cz.muni.fi.pb162.betcore.models;
 
-public abstract class Participant {
+import java.util.Objects;
+
+
+public abstract class Participant implements Comparable<Participant> {
     private final String name;
     private int score;
 
@@ -19,5 +22,27 @@ public abstract class Participant {
 
     public void addScore(int toAdd) {
         score += toAdd;
+    }
+
+    @Override
+    public int compareTo(Participant o) {
+        int scoreCompared = Integer.compare(score, o.getScore());
+        return scoreCompared == 0 ? name.compareTo(o.getName()) : scoreCompared;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof Participant participant)) {
+            return false;
+        }
+        return this.name.equals(participant.getName()) && this.score == participant.getScore();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, score);
     }
 }
