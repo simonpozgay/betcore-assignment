@@ -1,18 +1,35 @@
 package cz.muni.fi.pb162.betcore.models;
 
 import java.util.Collections;
-import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 
 public class Team extends Participant {
-    private final List<Individual> players;
+    private final Set<Individual> players;
 
-    public Team(String name, List<Individual> players) {
+    public Team(String name, Set<Individual> players) {
         super(name);
         this.players = players;
     }
 
-    public List<Individual> getPlayers() {
-        return Collections.unmodifiableList(players);
+    public Set<Individual> getPlayers() {
+        return Collections.unmodifiableSet(players);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj) || !(obj instanceof Team team)) {
+            return false;
+        }
+        return players.equals(team.getPlayers());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), players);
     }
 }
