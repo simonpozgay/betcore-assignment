@@ -39,7 +39,7 @@ public class Match extends Event{
         participants.getFirst().addScore(firstAdd);
         participants.get(1).addScore(secondAdd);
 
-        participants.sort();
+//        participants.sort();
         setStatus(EventStatus.FINISHED);
     }
 }
