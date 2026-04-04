@@ -25,18 +25,19 @@ public class Main {
         Match elClassico = new Match(real_madrid, barcelona, true, new ScoringFormat(1, 0, 2));
         Broker broker = new Broker();
 
-        Race f1 = new Race("formula 1 miami GP", new ArrayList<>());
-
-        //
+        Race f1 = new Race("Formula 1 Miami GP", List.of(
+                new Individual("Verstappen"),
+                new Individual("Hamilton"),
+                new Individual("Norris"),
+                new Individual("Leclerc")
+        ));
 
         broker.createBetOffer(elClassico);
+        broker.createBetOffer(f1);
 
-//        broker.createBetOffer(f1);
-//
-        HashMap<AbstractBet, Double> test = broker.getCurrentOffers(elClassico);
-
+        HashMap<AbstractBet, Double> matchOffers = broker.getCurrentOffers(elClassico);
         System.out.println("=== Bet Offers: " + elClassico.getName() + " ===");
-        for (Map.Entry<AbstractBet, Double> entry : test.entrySet()) {
+        for (Map.Entry<AbstractBet, Double> entry : matchOffers.entrySet()) {
             AbstractBet key = entry.getKey();
             double odds = entry.getValue();
 
@@ -52,12 +53,19 @@ public class Main {
             }
             System.out.printf("[ID %d]  %-10s  %.2f%n", key.getId(), outcome, odds);
         }
-//
-////        broker.updateOdds();
-////
-////        broker.updateSpecificOdd(int betID);
-//
-//        broker.getCurrentOffers(elClassico);
+
+        HashMap<AbstractBet, Double> raceOffers = broker.getCurrentOffers(f1);
+        System.out.println("\n=== Bet Offers: " + f1.getName() + " ===");
+        for (Map.Entry<AbstractBet, Double> entry : raceOffers.entrySet()) {
+            AbstractBet key = entry.getKey();
+            double odds = entry.getValue();
+
+            if (key instanceof PlacementBet bet) {
+                System.out.printf("[ID %d]  %-12s  Position: %d  Type: %-12s  Odds: %.2f%n",
+                        bet.getId(), bet.getParticipant().getName(),
+                        bet.getPosition(), bet.getPlacementType(), odds);
+            }
+        }
 
 
 

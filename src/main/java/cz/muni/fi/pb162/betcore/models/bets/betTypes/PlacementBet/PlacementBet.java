@@ -24,4 +24,12 @@ public class PlacementBet extends AbstractBet {
     public Participant getParticipant() {
         return participant;
     }
+
+    public int getPosition() {
+        return position;
+    }
+
+    public PlacementType getPlacementType() {
+        return placementType;
+    }
 }
