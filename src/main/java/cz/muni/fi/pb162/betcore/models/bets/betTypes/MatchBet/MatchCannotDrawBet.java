@@ -19,4 +19,10 @@ public class MatchCannotDrawBet extends MatchBet {
     public MatchNoDrawType getOutcome() {
         return outCome;
     }
+
+    @Override
+    public boolean evaluate() {
+        // comparing by name because MatchNoDrawType and MatchDrawType are different enums with shared values
+        return outCome.name().equals(getMatch().getOutcome().name());
+    }
 }

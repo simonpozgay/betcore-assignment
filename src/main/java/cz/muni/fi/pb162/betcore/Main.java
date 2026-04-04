@@ -27,12 +27,12 @@ public class Main {
         Match elClassico = new Match(real_madrid, barcelona, true, new ScoringFormat(1, 0, 2));
         Broker broker = new Broker();
 
-        Race f1 = new Race("Formula 1 Miami GP", List.of(
+        Race f1 = new Race("Formula 1 Miami GP", new ArrayList<>(List.of(
                 new Individual("Verstappen"),
                 new Individual("Hamilton"),
                 new Individual("Norris"),
                 new Individual("Leclerc")
-        ));
+        )));
 
         broker.createBetOffer(elClassico);
         broker.createBetOffer(f1);
@@ -123,6 +123,35 @@ public class Main {
         for (PlacedBet placed : jane.getBets()) {
             System.out.printf("Bet ID %d  Odds: %.2f  Amount: %d%n",
                     placed.getBet().getId(), placed.getOdds(), placed.getAmount());
+        }
+
+        // Simulate results
+        elClassico.getResults();
+        f1.getResults();
+
+        System.out.println("\n=== Match Result: " + elClassico.getName() + " ===");
+        System.out.println("Outcome: " + elClassico.getOutcome());
+
+        System.out.println("\n=== Race Result: " + f1.getName() + " ===");
+        for (int i = 0; i < f1.getParticipants().size(); i++) {
+            System.out.printf("P%d: %s (score: %d)%n", i + 1,
+                    f1.getParticipants().get(i).getName(),
+                    f1.getParticipants().get(i).getScore());
+        }
+
+        // Evaluate bets
+        System.out.println("\n=== Settlement ===");
+        for (PlacedBet placed : john.getBets()) {
+            boolean won = placed.getBet().evaluate();
+            double payout = won ? placed.getAmount() * placed.getOdds() : 0;
+            System.out.printf("%s - Bet ID %d: %s | Payout: %.2f%n",
+                    john.getName(), placed.getBet().getId(), won ? "WON" : "LOST", payout);
+        }
+        for (PlacedBet placed : jane.getBets()) {
+            boolean won = placed.getBet().evaluate();
+            double payout = won ? placed.getAmount() * placed.getOdds() : 0;
+            System.out.printf("%s - Bet ID %d: %s | Payout: %.2f%n",
+                    jane.getName(), placed.getBet().getId(), won ? "WON" : "LOST", payout);
         }
     }
 }

@@ -17,4 +17,7 @@ public abstract class AbstractBet {
     public int getId() {
         return id;
     }
+
+    public abstract boolean evaluate();
+
 }

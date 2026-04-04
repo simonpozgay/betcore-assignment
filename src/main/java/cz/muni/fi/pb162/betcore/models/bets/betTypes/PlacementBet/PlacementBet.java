@@ -1,8 +1,13 @@
 package cz.muni.fi.pb162.betcore.models.bets.betTypes.PlacementBet;
 
+import cz.muni.fi.pb162.betcore.models.Event;
+import cz.muni.fi.pb162.betcore.models.Participant;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.PlacementBet.Enums.PlacementType;
-import cz.muni.fi.pb162.betcore.models.Participant;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 /**
  *
@@ -11,11 +16,13 @@ import cz.muni.fi.pb162.betcore.models.Participant;
 
 
 public class PlacementBet extends AbstractBet {
+    private final Event event;
     private final Participant participant;
     private final int position;
     private final PlacementType placementType;
 
-    public PlacementBet(Participant participant, int position, PlacementType placementType){
+    public PlacementBet(Event event, Participant participant, int position, PlacementType placementType){
+        this.event = event;
         this.participant = participant;
         this.position = position;
         this.placementType = placementType;
@@ -31,5 +38,23 @@ public class PlacementBet extends AbstractBet {
 
     public PlacementType getPlacementType() {
         return placementType;
+    }
+
+    @Override
+    public boolean evaluate() {
+        List<Participant> standings = new ArrayList<>(event.getParticipants());
+        standings.sort(Comparator.comparingInt(Participant::getScore).reversed());
+        int actualPosition = standings.indexOf(participant) + 1;
+
+        switch (placementType) {
+            case EXACT_PLACE:
+                return actualPosition == position;
+            case BETTER_THAN:
+                return actualPosition < position;
+            case WORSE_THAN:
+                return actualPosition > position;
+            default:
+                return false;
+        }
     }
 }

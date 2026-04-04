@@ -1,5 +1,7 @@
 package cz.muni.fi.pb162.betcore.models;
 
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.MatchDrawType;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -41,5 +43,16 @@ public class Match extends Event{
 
 //        participants.sort();
         setStatus(EventStatus.FINISHED);
+    }
+
+    public MatchDrawType getOutcome() {
+        int homeScore = participants.getFirst().getScore();
+        int awayScore = participants.get(1).getScore();
+        if (homeScore > awayScore) {
+            return MatchDrawType.HOME_WIN;
+        } else if (awayScore > homeScore) {
+            return MatchDrawType.AWAY_WIN;
+        }
+        return MatchDrawType.DRAW;
     }
 }

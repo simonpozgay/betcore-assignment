@@ -19,4 +19,9 @@ public class MatchCanDrawBet extends MatchBet {
     public MatchDrawType getMatchDrawType() {
         return matchDrawType;
     }
+
+    @Override
+    public boolean evaluate() {
+        return matchDrawType == getMatch().getOutcome();
+    }
 }
