@@ -2,10 +2,10 @@ package cz.muni.fi.pb162.betcore.models.bets.betOffer;
 
 import cz.muni.fi.pb162.betcore.models.Match;
 import cz.muni.fi.pb162.betcore.models.RandomUtil;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchCanDrawBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchCannotDrawBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.MatchDrawType;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.MatchNoDrawType;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchThreeWayBet;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchTwoWayBet;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.ThreeWayType;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.TwoWayType;
 
 /**
  * @author Sevastian Slavov
@@ -18,12 +18,12 @@ public class MatchBetOffer extends BetOffer {
     public MatchBetOffer(Match match) {
         super(match);
         if (match.allowsDraw()) {
-            for (MatchDrawType type : MatchDrawType.values()) {
-                addBet(new MatchCanDrawBet(match, type), MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
+            for (ThreeWayType type : ThreeWayType.values()) {
+                addBet(new MatchThreeWayBet(match, type), MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
             }
         } else {
-            for (MatchNoDrawType type : MatchNoDrawType.values()) {
-                addBet(new MatchCannotDrawBet(match, type), MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
+            for (TwoWayType type : TwoWayType.values()) {
+                addBet(new MatchTwoWayBet(match, type), MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
             }
         }
     }

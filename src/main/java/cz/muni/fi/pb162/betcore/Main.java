@@ -7,8 +7,8 @@ import cz.muni.fi.pb162.betcore.models.Race;
 import cz.muni.fi.pb162.betcore.models.ScoringFormat;
 import cz.muni.fi.pb162.betcore.models.Team;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchCanDrawBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchCannotDrawBet;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchThreeWayBet;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchTwoWayBet;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.PlacementBet.PlacementBet;
 import cz.muni.fi.pb162.betcore.services.Broker;
 
@@ -44,9 +44,9 @@ public class Main {
             double odds = entry.getValue();
 
             String outcome;
-            if (key instanceof MatchCanDrawBet bet) {
-                outcome = bet.getMatchDrawType().toString();
-            } else if (key instanceof MatchCannotDrawBet bet) {
+            if (key instanceof MatchThreeWayBet bet) {
+                outcome = bet.getThreeWayType().toString();
+            } else if (key instanceof MatchTwoWayBet bet) {
                 outcome = bet.getOutcome().toString();
             } else if (key instanceof PlacementBet bet) {
                 outcome = "PLACE: " + bet.getParticipant().getName();
@@ -77,9 +77,9 @@ public class Main {
             double odds = entry.getValue();
 
             String outcome;
-            if (key instanceof MatchCanDrawBet bet) {
-                outcome = bet.getMatchDrawType().toString();
-            } else if (key instanceof MatchCannotDrawBet bet) {
+            if (key instanceof MatchThreeWayBet bet) {
+                outcome = bet.getThreeWayType().toString();
+            } else if (key instanceof MatchTwoWayBet bet) {
                 outcome = bet.getOutcome().toString();
             } else {
                 outcome = "UNKNOWN";
@@ -95,9 +95,9 @@ public class Main {
             double odds = entry.getValue();
 
             String outcome;
-            if (key instanceof MatchCanDrawBet bet) {
-                outcome = bet.getMatchDrawType().toString();
-            } else if (key instanceof MatchCannotDrawBet bet) {
+            if (key instanceof MatchThreeWayBet bet) {
+                outcome = bet.getThreeWayType().toString();
+            } else if (key instanceof MatchTwoWayBet bet) {
                 outcome = bet.getOutcome().toString();
             } else {
                 outcome = "UNKNOWN";

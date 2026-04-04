@@ -1,6 +1,6 @@
 package cz.muni.fi.pb162.betcore.models;
 
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.MatchDrawType;
+import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.ThreeWayType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,14 +45,14 @@ public class Match extends Event{
         setStatus(EventStatus.FINISHED);
     }
 
-    public MatchDrawType getOutcome() {
+    public ThreeWayType getOutcome() {
         int homeScore = participants.getFirst().getScore();
         int awayScore = participants.get(1).getScore();
         if (homeScore > awayScore) {
-            return MatchDrawType.HOME_WIN;
+            return ThreeWayType.HOME_WIN;
         } else if (awayScore > homeScore) {
-            return MatchDrawType.AWAY_WIN;
+            return ThreeWayType.AWAY_WIN;
         }
-        return MatchDrawType.DRAW;
+        return ThreeWayType.DRAW;
     }
 }
