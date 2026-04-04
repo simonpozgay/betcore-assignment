@@ -12,7 +12,9 @@ import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchCannotDrawBet
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.PlacementBet.PlacementBet;
 import cz.muni.fi.pb162.betcore.services.Broker;
 
-import java.math.MathContext;
+import cz.muni.fi.pb162.betcore.models.bets.Bettor;
+import cz.muni.fi.pb162.betcore.models.bets.PlacedBet;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -67,7 +69,60 @@ public class Main {
             }
         }
 
+        // Update all odds for the match
+        broker.updateEventOdds(elClassico);
+        System.out.println("\n=== Updated Odds: " + elClassico.getName() + " ===");
+        for (Map.Entry<AbstractBet, Double> entry : broker.getCurrentOffers(elClassico).entrySet()) {
+            AbstractBet key = entry.getKey();
+            double odds = entry.getValue();
 
+            String outcome;
+            if (key instanceof MatchCanDrawBet bet) {
+                outcome = bet.getMatchDrawType().toString();
+            } else if (key instanceof MatchCannotDrawBet bet) {
+                outcome = bet.getOutcome().toString();
+            } else {
+                outcome = "UNKNOWN";
+            }
+            System.out.printf("[ID %d]  %-10s  %.2f%n", key.getId(), outcome, odds);
+        }
 
+        // Update a specific odd by ID
+        broker.updateSpecificOdd(elClassico, 0);
+        System.out.println("\n=== After updating ID 0 only ===");
+        for (Map.Entry<AbstractBet, Double> entry : broker.getCurrentOffers(elClassico).entrySet()) {
+            AbstractBet key = entry.getKey();
+            double odds = entry.getValue();
+
+            String outcome;
+            if (key instanceof MatchCanDrawBet bet) {
+                outcome = bet.getMatchDrawType().toString();
+            } else if (key instanceof MatchCannotDrawBet bet) {
+                outcome = bet.getOutcome().toString();
+            } else {
+                outcome = "UNKNOWN";
+            }
+            System.out.printf("[ID %d]  %-10s  %.2f%n", key.getId(), outcome, odds);
+        }
+
+        // Place bets
+        Bettor john = new Bettor("John");
+        Bettor jane = new Bettor("Jane");
+
+        broker.placeBet(john, elClassico, 0, 100);
+        broker.placeBet(john, f1, 5, 50);
+        broker.placeBet(jane, elClassico, 2, 200);
+
+        System.out.println("\n=== " + john.getName() + "'s Bets ===");
+        for (PlacedBet placed : john.getBets()) {
+            System.out.printf("Bet ID %d  Odds: %.2f  Amount: %d%n",
+                    placed.getBet().getId(), placed.getOdds(), placed.getAmount());
+        }
+
+        System.out.println("\n=== " + jane.getName() + "'s Bets ===");
+        for (PlacedBet placed : jane.getBets()) {
+            System.out.printf("Bet ID %d  Odds: %.2f  Amount: %d%n",
+                    placed.getBet().getId(), placed.getOdds(), placed.getAmount());
+        }
     }
 }

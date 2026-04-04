@@ -20,5 +20,8 @@ public class PlacedBet {
     public double getOdds() {
         return odds;
     }
-    // if the odds change where should it change?
+
+    public int getAmount() {
+        return amount;
+    }
 }

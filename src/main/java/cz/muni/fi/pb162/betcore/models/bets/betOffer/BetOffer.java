@@ -29,4 +29,5 @@ public class BetOffer {
     public void addBet(AbstractBet option, double odds) {
         betOffer.put(option, odds);
     }
+    
 }
