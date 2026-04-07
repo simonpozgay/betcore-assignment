@@ -13,6 +13,7 @@ import java.util.List;
  */
 public class PlacementBetOffer extends BetOffer {
 
+    // we assume that each bet offer type has different ranges and values for its odds
     private static final double MIN_ODDS = 1.1;
     private static final double ODDS_RANGE = 3.9;
 

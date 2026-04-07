@@ -4,6 +4,7 @@ import cz.muni.fi.pb162.betcore.models.Event;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
 
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * All the bets for a specific event.
@@ -11,7 +12,7 @@ import java.util.HashMap;
  *
  * @author Sevastian Slavov
  */
-public class BetOffer {
+public abstract class BetOffer {
     private final Event event;
     private HashMap<AbstractBet, Double> betOffer;
 
@@ -29,5 +30,5 @@ public class BetOffer {
     public void addBet(AbstractBet option, double odds) {
         betOffer.put(option, odds);
     }
-    
+
 }

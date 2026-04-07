@@ -12,6 +12,7 @@ import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.TwoWayType;
  */
 public class MatchBetOffer extends BetOffer {
 
+    // we assume that each bet offer type has different ranges and values for its odds
     private static final double MIN_ODDS = 1.1;
     private static final double ODDS_RANGE = 3.9;
 
