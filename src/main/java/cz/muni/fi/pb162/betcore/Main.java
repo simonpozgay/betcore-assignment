@@ -1,6 +1,7 @@
 package cz.muni.fi.pb162.betcore;
 
 import cz.muni.fi.pb162.betcore.models.Event;
+import cz.muni.fi.pb162.betcore.models.GroupTournament;
 import cz.muni.fi.pb162.betcore.models.Individual;
 import cz.muni.fi.pb162.betcore.models.Match;
 import cz.muni.fi.pb162.betcore.models.Race;
@@ -10,20 +11,19 @@ import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchThreeWayBet;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchTwoWayBet;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.PlacementBet.PlacementBet;
+import cz.muni.fi.pb162.betcore.models.bets.betOffer.BetOfferHistoryLog;
+import cz.muni.fi.pb162.betcore.models.bets.betOffer.OfferLog;
 import cz.muni.fi.pb162.betcore.services.Broker;
 
 import cz.muni.fi.pb162.betcore.models.bets.Bettor;
 import cz.muni.fi.pb162.betcore.models.bets.PlacedBet;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        Team real_madrid = new Team("Real Madrid", new ArrayList<Individual>());
-        Team barcelona = new Team("Barcelona", new ArrayList<Individual>());
+        Team real_madrid = new Team("Real Madrid", new HashSet<>());
+        Team barcelona = new Team("Barcelona", new HashSet<>());
         Match elClassico = new Match(real_madrid, barcelona, true, new ScoringFormat(1, 0, 2));
         Broker broker = new Broker();
 
@@ -152,6 +152,64 @@ public class Main {
             double payout = won ? placed.getAmount() * placed.getOdds() : 0;
             System.out.printf("%s - Bet ID %d: %s | Payout: %.2f%n",
                     jane.getName(), placed.getBet().getId(), won ? "WON" : "LOST", payout);
+        }
+
+        // --- History logging ---
+        System.out.println("\n=== Odds History: " + elClassico.getName() + " ===");
+        List<BetOfferHistoryLog> history = broker.getOfferHistory(elClassico);
+        System.out.println("History entries: " + history.size());
+        for (BetOfferHistoryLog log : history) {
+            System.out.printf("Log #%d  Status: %s  Entries: %d%n",
+                    log.id(), log.eventStatus(), log.betOffers().size());
+            for (OfferLog offerLog : log.betOffers()) {
+                System.out.printf("  Bet ID %d  Odds: %.2f%n", offerLog.bet().getId(), offerLog.odds());
+            }
+        }
+
+        // --- Tournament bet offer ---
+        GroupTournament euroCup = new GroupTournament("Euro Cup", new ArrayList<>(List.of(
+                new Team("Germany", new HashSet<>()),
+                new Team("France", new HashSet<>()),
+                new Team("Spain", new HashSet<>())
+        )), true, new ScoringFormat(1, 0, 3));
+
+        broker.createBetOffer(euroCup);
+
+        HashMap<AbstractBet, Double> tournamentOffers = broker.getCurrentOffers(euroCup);
+        System.out.println("\n=== Bet Offers: " + euroCup.getName() + " ===");
+        for (Map.Entry<AbstractBet, Double> entry : tournamentOffers.entrySet()) {
+            AbstractBet key = entry.getKey();
+            double odds = entry.getValue();
+
+            String outcome;
+            if (key instanceof MatchThreeWayBet bet) {
+                outcome = "Match: " + bet.getThreeWayType().toString();
+            } else if (key instanceof PlacementBet bet) {
+                outcome = "Placement: " + bet.getParticipant().getName() + " P" + bet.getPosition();
+            } else {
+                outcome = "UNKNOWN";
+            }
+            System.out.printf("[ID %d]  %-30s  Odds: %.2f%n", key.getId(), outcome, odds);
+        }
+        System.out.println("Total offers: " + tournamentOffers.size());
+
+        // Place a tournament bet and evaluate
+        broker.placeBet(john, euroCup, 75, 75);
+        euroCup.getResults();
+
+        System.out.println("\n=== Tournament Standings: " + euroCup.getName() + " ===");
+        for (int i = 0; i < euroCup.getParticipants().size(); i++) {
+            System.out.printf("P%d: %s (score: %d)%n", i + 1,
+                    euroCup.getParticipants().get(i).getName(),
+                    euroCup.getParticipants().get(i).getScore());
+        }
+
+        System.out.println("\n=== Tournament Settlement ===");
+        for (PlacedBet placed : john.getBets()) {
+            boolean won = placed.getBet().evaluate();
+            double payout = won ? placed.getAmount() * placed.getOdds() : 0;
+            System.out.printf("%s - Bet ID %d: %s | Payout: %.2f%n",
+                    john.getName(), placed.getBet().getId(), won ? "WON" : "LOST", payout);
         }
     }
 }

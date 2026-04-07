@@ -33,6 +33,10 @@ public abstract class BetOffer {
         betOffer.put(option, odds);
     }
 
+    public List<BetOfferHistoryLog> getOfferHistory() {
+        return offerHistory;
+    }
+
     public void logCurrentOffers() {
         offerHistory.add(new BetOfferHistoryLog(historyId++, event.getStatus(), getOfferLogs()));
     }

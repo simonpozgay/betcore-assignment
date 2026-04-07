@@ -1,17 +1,22 @@
 package cz.muni.fi.pb162.betcore.services;
 
 import cz.muni.fi.pb162.betcore.models.Event;
+import cz.muni.fi.pb162.betcore.models.GroupTournament;
 import cz.muni.fi.pb162.betcore.models.Match;
 import cz.muni.fi.pb162.betcore.models.RandomUtil;
 import cz.muni.fi.pb162.betcore.models.bets.Bettor;
 import cz.muni.fi.pb162.betcore.models.bets.PlacedBet;
 import cz.muni.fi.pb162.betcore.models.bets.betOffer.BetOffer;
+import cz.muni.fi.pb162.betcore.models.bets.betOffer.BetOfferHistoryLog;
 import cz.muni.fi.pb162.betcore.models.bets.betOffer.MatchBetOffer;
+import cz.muni.fi.pb162.betcore.models.bets.betOffer.OfferLog;
 import cz.muni.fi.pb162.betcore.models.bets.betOffer.PlacementBetOffer;
+import cz.muni.fi.pb162.betcore.models.bets.betOffer.TournamentBetOffer;
 import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 /**
  * @author Sevastian Slavov
@@ -22,7 +27,9 @@ public class Broker {
     private HashMap<Event, BetOffer> currentOffers = new HashMap<>();
 
     public void createBetOffer(Event event) {
-        if (event instanceof Match match) {
+        if (event instanceof GroupTournament tournament) {
+            currentOffers.put(event, new TournamentBetOffer(tournament));
+        } else if (event instanceof Match match) {
             currentOffers.put(event, new MatchBetOffer(match));
         } else {
             currentOffers.put(event, new PlacementBetOffer(event));
@@ -31,6 +38,10 @@ public class Broker {
 
     public HashMap<AbstractBet, Double> getCurrentOffers(Event event) {
         return currentOffers.get(event).getBetOffer();
+    }
+
+    public List<BetOfferHistoryLog> getOfferHistory(Event event) {
+        return currentOffers.get(event).getOfferHistory();
     }
     // random generation would be replaced with actual odds calculation logic
     private double calculateNewOdds(double currentOdds) {
