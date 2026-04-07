@@ -26,7 +26,7 @@ public abstract class Participant implements Comparable<Participant> {
 
     @Override
     public int compareTo(Participant o) {
-        int scoreCompared = Integer.compare(score, o.getScore());
+        int scoreCompared = Integer.compare(o.getScore(), score);
         return scoreCompared == 0 ? name.compareTo(o.getName()) : scoreCompared;
     }
 

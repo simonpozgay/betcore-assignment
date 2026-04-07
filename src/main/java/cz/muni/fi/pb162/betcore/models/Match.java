@@ -4,6 +4,7 @@ import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.Enums.ThreeWayType
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 
@@ -41,7 +42,6 @@ public class Match extends Event{
         participants.getFirst().addScore(firstAdd);
         participants.get(1).addScore(secondAdd);
 
-//        participants.sort();
         setStatus(EventStatus.FINISHED);
     }
 

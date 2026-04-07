@@ -43,7 +43,7 @@ public class PlacementBet extends AbstractBet {
     @Override
     public boolean evaluate() {
         List<Participant> standings = new ArrayList<>(event.getParticipants());
-        standings.sort(Comparator.comparingInt(Participant::getScore).reversed());
+        standings.sort(Comparator.comparingInt(Participant::getScore));
         int actualPosition = standings.indexOf(participant) + 1;
 
         switch (placementType) {
