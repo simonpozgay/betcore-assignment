@@ -39,6 +39,8 @@ public class Broker {
 
     public void updateEventOdds(Event event) {
         HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
+        currentOffers.get(event).logCurrentOffers();
+
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             entry.setValue(calculateNewOdds(entry.getValue()));
         }
@@ -48,6 +50,7 @@ public class Broker {
         HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
+                currentOffers.get(event).logCurrentOffers();
                 entry.setValue(calculateNewOdds(entry.getValue()));
                 break;
             }
