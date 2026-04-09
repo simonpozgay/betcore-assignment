@@ -33,11 +33,11 @@ public class Match extends Event{
         int winner = RandomUtil.RANDOM.nextInt(allowsDraw ? 0 : 1, 3);
         int firstAdd, secondAdd;
         if (winner == 0) {
-            firstAdd = scoringFormat.getDrawScore();
+            firstAdd = scoringFormat.drawScore();
             secondAdd = firstAdd;
         } else {
-            firstAdd = winner == 1 ? getScoringFormat().getWinScore() : getScoringFormat().getLossScore();
-            secondAdd = winner == 2 ? getScoringFormat().getWinScore() : getScoringFormat().getLossScore();
+            firstAdd = winner == 1 ? getScoringFormat().winScore() : getScoringFormat().lossScore();
+            secondAdd = winner == 2 ? getScoringFormat().winScore() : getScoringFormat().lossScore();
         }
 
         participants.getFirst().addScore(firstAdd);
