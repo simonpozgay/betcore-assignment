@@ -28,6 +28,11 @@ public class PlacedBet {
         return amount;
     }
 
+    /**
+     * Calculates the payout based on the bet result: amount * odds if won, 0 otherwise.
+     *
+     * @return the payout amount
+     */
     public double getPayout() {
         return bet.evaluate() ? Math.round(amount * odds * 100.0) / 100.0 : 0;
     }
