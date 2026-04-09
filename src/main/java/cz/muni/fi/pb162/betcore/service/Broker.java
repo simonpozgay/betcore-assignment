@@ -37,7 +37,7 @@ public class Broker implements BettingService {
         }
     }
 
-    public HashMap<AbstractBet, Double> getCurrentOffers(Event event) {
+    public Map<AbstractBet, Double> getCurrentOffers(Event event) {
         return currentOffers.get(event).getBetOffer();
     }
 
@@ -60,7 +60,7 @@ public class Broker implements BettingService {
     }
 
     public void updateEventOdds(Event event) {
-        HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
         currentOffers.get(event).logCurrentOffers();
 
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
@@ -69,7 +69,7 @@ public class Broker implements BettingService {
     }
 
     public void updateSpecificOdd(Event event, int betId) {
-        HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
                 currentOffers.get(event).logCurrentOffers();
@@ -87,7 +87,7 @@ public class Broker implements BettingService {
      */
     public double getOddsBasedOnId(Event event, int betId)
     {
-        HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
                 return entry.getValue();
@@ -104,7 +104,7 @@ public class Broker implements BettingService {
      */
     public AbstractBet getAbstractBetBasedOnId(Event event, int betId)
     {
-        HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
                 return entry.getKey();
@@ -114,7 +114,7 @@ public class Broker implements BettingService {
     }
 
     public void placeBet(Bettor bettor, Event event, int betId, int amount) {
-        HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
                 bettor.addBet(new PlacedBet(entry.getValue(), entry.getKey(), amount));

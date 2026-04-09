@@ -8,29 +8,29 @@ import cz.muni.fi.pb162.betcore.model.event.Match;
  * @author Sevastian Slavov
  */
 public class MatchTwoWayBet extends MatchBet {
-    private final TwoWayType outCome;
+    private final TwoWayType outcome;
 
-    public MatchTwoWayBet(Match match, TwoWayType outCome){
+    public MatchTwoWayBet(Match match, TwoWayType outcome){
         super(match);
-        this.outCome = outCome;
+        this.outcome = outcome;
     }
 
     public TwoWayType getOutcome() {
-        return outCome;
+        return outcome;
     }
 
     @Override
     public boolean evaluate() {
         // comparing by name because TwoWayType and ThreeWayType are different enums with shared values
-        return outCome.name().equals(getMatch().getOutcome().name());
+        return outcome.name().equals(getMatch().getOutcome().name());
     }
 
     @Override
     public String toString() {
-        String outcome = switch (outCome) {
+        String label = switch (outcome) {
             case HOME_WIN -> getMatch().getParticipants().get(0).getName() + " WIN";
             case AWAY_WIN -> getMatch().getParticipants().get(1).getName() + " WIN";
         };
-        return super.toString() + " " + outcome;
+        return super.toString() + " " + label;
     }
 }

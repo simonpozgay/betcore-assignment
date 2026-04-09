@@ -25,7 +25,7 @@ public abstract class BetOffer {
         this.historyId = 1;
     }
 
-    public HashMap<AbstractBet, Double> getBetOffer() {
+    public Map<AbstractBet, Double> getBetOffer() {
         return betOffer;
     }
 
