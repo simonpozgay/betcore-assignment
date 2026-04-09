@@ -1,157 +1,87 @@
 package cz.muni.fi.pb162.betcore;
 
-import cz.muni.fi.pb162.betcore.models.Event;
-import cz.muni.fi.pb162.betcore.models.Individual;
-import cz.muni.fi.pb162.betcore.models.Match;
-import cz.muni.fi.pb162.betcore.models.Race;
-import cz.muni.fi.pb162.betcore.models.ScoringFormat;
-import cz.muni.fi.pb162.betcore.models.Team;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchThreeWayBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.MatchBet.MatchTwoWayBet;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.PlacementBet.PlacementBet;
-import cz.muni.fi.pb162.betcore.services.Broker;
+import cz.muni.fi.pb162.betcore.model.bet.Bet;
+import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementBet;
+import cz.muni.fi.pb162.betcore.model.event.EventStatus;
+import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
+import cz.muni.fi.pb162.betcore.model.participant.Individual;
+import cz.muni.fi.pb162.betcore.model.event.Match;
+import cz.muni.fi.pb162.betcore.model.event.Race;
+import cz.muni.fi.pb162.betcore.model.participant.Participant;
+import cz.muni.fi.pb162.betcore.service.BettingService;
+import cz.muni.fi.pb162.betcore.util.ScoringFormat;
+import cz.muni.fi.pb162.betcore.model.participant.Team;
+import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
+import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
+import cz.muni.fi.pb162.betcore.service.Broker;
+import cz.muni.fi.pb162.betcore.model.account.Bettor;
+import cz.muni.fi.pb162.betcore.model.bet.PlacedBet;
 
-import cz.muni.fi.pb162.betcore.models.bets.Bettor;
-import cz.muni.fi.pb162.betcore.models.bets.PlacedBet;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        Team real_madrid = new Team("Real Madrid", new ArrayList<Individual>());
-        Team barcelona = new Team("Barcelona", new ArrayList<Individual>());
-        Match elClassico = new Match(real_madrid, barcelona, true, new ScoringFormat(1, 0, 2));
-        Broker broker = new Broker();
+        BettingService broker = new Broker();
 
-        Race f1 = new Race("Formula 1 Miami GP", new ArrayList<>(List.of(
-                new Individual("Verstappen"),
-                new Individual("Hamilton"),
-                new Individual("Norris"),
-                new Individual("Leclerc")
-        )));
+        Team czechia = new Team("Czechia", new HashSet<>());
+        Team canada = new Team("Canada", new HashSet<>());
+        Team usa = new Team("USA", new HashSet<>());
+        Team sweden = new Team("Sweden", new HashSet<>());
+        Team finland = new Team("Finland", new HashSet<>());
+        Team russia = new Team("Russia", new HashSet<>());
+        Team germany = new Team("Germany", new HashSet<>());
+        Team switzerland = new Team("Switzerland", new HashSet<>());
 
-        broker.createBetOffer(elClassico);
-        broker.createBetOffer(f1);
+        Bettor bettor1 = new Bettor("Sepi");
+        Bettor bettor2 = new Bettor("Ctibor");
 
-        HashMap<AbstractBet, Double> matchOffers = broker.getCurrentOffers(elClassico);
-        System.out.println("=== Bet Offers: " + elClassico.getName() + " ===");
-        for (Map.Entry<AbstractBet, Double> entry : matchOffers.entrySet()) {
-            AbstractBet key = entry.getKey();
-            double odds = entry.getValue();
+        GroupTournament worldCup = new GroupTournament("MS v hokeji",
+                new ArrayList<Participant>(List.of(czechia, canada, usa, sweden,
+                        finland, russia, germany, switzerland)), true,
+                new ScoringFormat(3, 1, 0));
 
-            String outcome;
-            if (key instanceof MatchThreeWayBet bet) {
-                outcome = bet.getThreeWayType().toString();
-            } else if (key instanceof MatchTwoWayBet bet) {
-                outcome = bet.getOutcome().toString();
-            } else if (key instanceof PlacementBet bet) {
-                outcome = "PLACE: " + bet.getParticipant().getName();
-            } else {
-                outcome = "UNKNOWN";
-            }
-            System.out.printf("[ID %d]  %-10s  %.2f%n", key.getId(), outcome, odds);
+        broker.createBetOffer(worldCup);
+        Map<AbstractBet, Double> placementBets = broker.getFilteredOffers(worldCup, PlacementBet.class);
+
+        System.out.println(worldCup);
+        for (Map.Entry<AbstractBet, Double> bet : placementBets.entrySet()) {
+            System.out.println(bet.getKey() + " ------> " + bet.getValue());
         }
 
-        HashMap<AbstractBet, Double> raceOffers = broker.getCurrentOffers(f1);
-        System.out.println("\n=== Bet Offers: " + f1.getName() + " ===");
-        for (Map.Entry<AbstractBet, Double> entry : raceOffers.entrySet()) {
-            AbstractBet key = entry.getKey();
-            double odds = entry.getValue();
+        broker.placeBet(bettor1, worldCup, 3, 100);
+        broker.placeBet(bettor2, worldCup, 7, 75);
 
-            if (key instanceof PlacementBet bet) {
-                System.out.printf("[ID %d]  %-12s  Position: %d  Type: %-12s  Odds: %.2f%n",
-                        bet.getId(), bet.getParticipant().getName(),
-                        bet.getPosition(), bet.getPlacementType(), odds);
-            }
+        worldCup.setStatus(EventStatus.HAPPENING);
+        broker.updateEventOdds(worldCup);
+
+        System.out.println("\n=== DURING THE MATCH ODDS 1 ===");
+        for (Map.Entry<AbstractBet, Double> bet : placementBets.entrySet()) {
+            System.out.println(bet.getKey() + " ------> " + bet.getValue());
         }
 
-        // Update all odds for the match
-        broker.updateEventOdds(elClassico);
-        System.out.println("\n=== Updated Odds: " + elClassico.getName() + " ===");
-        for (Map.Entry<AbstractBet, Double> entry : broker.getCurrentOffers(elClassico).entrySet()) {
-            AbstractBet key = entry.getKey();
-            double odds = entry.getValue();
+        broker.placeBet(bettor2, worldCup, 5, 50);
+        broker.updateEventOdds(worldCup);
 
-            String outcome;
-            if (key instanceof MatchThreeWayBet bet) {
-                outcome = bet.getThreeWayType().toString();
-            } else if (key instanceof MatchTwoWayBet bet) {
-                outcome = bet.getOutcome().toString();
-            } else {
-                outcome = "UNKNOWN";
-            }
-            System.out.printf("[ID %d]  %-10s  %.2f%n", key.getId(), outcome, odds);
+        System.out.println("\n=== DURING THE MATCH ODDS 1 ===");
+        for (Map.Entry<AbstractBet, Double> bet : placementBets.entrySet()) {
+            System.out.println(bet.getKey() + " ------> " + bet.getValue());
         }
 
-        // Update a specific odd by ID
-        broker.updateSpecificOdd(elClassico, 0);
-        System.out.println("\n=== After updating ID 0 only ===");
-        for (Map.Entry<AbstractBet, Double> entry : broker.getCurrentOffers(elClassico).entrySet()) {
-            AbstractBet key = entry.getKey();
-            double odds = entry.getValue();
+        worldCup.setStatus(EventStatus.FINISHED);
+        worldCup.getResults();
 
-            String outcome;
-            if (key instanceof MatchThreeWayBet bet) {
-                outcome = bet.getThreeWayType().toString();
-            } else if (key instanceof MatchTwoWayBet bet) {
-                outcome = bet.getOutcome().toString();
-            } else {
-                outcome = "UNKNOWN";
-            }
-            System.out.printf("[ID %d]  %-10s  %.2f%n", key.getId(), outcome, odds);
+        System.out.println("\n=== BETTING RESULTS ===");
+        for (PlacedBet bet : bettor1.getBets()) {
+            System.out.println(bet + " ------> " + bet.getPayout());
+        }
+        for (PlacedBet bet : bettor2.getBets()) {
+            System.out.println(bet + " ------> " + bet.getPayout());
         }
 
-        // Place bets
-        Bettor john = new Bettor("John");
-        Bettor jane = new Bettor("Jane");
 
-        broker.placeBet(john, elClassico, 0, 100);
-        broker.placeBet(john, f1, 5, 50);
-        broker.placeBet(jane, elClassico, 2, 200);
-
-        System.out.println("\n=== " + john.getName() + "'s Bets ===");
-        for (PlacedBet placed : john.getBets()) {
-            System.out.printf("Bet ID %d  Odds: %.2f  Amount: %d%n",
-                    placed.getBet().getId(), placed.getOdds(), placed.getAmount());
-        }
-
-        System.out.println("\n=== " + jane.getName() + "'s Bets ===");
-        for (PlacedBet placed : jane.getBets()) {
-            System.out.printf("Bet ID %d  Odds: %.2f  Amount: %d%n",
-                    placed.getBet().getId(), placed.getOdds(), placed.getAmount());
-        }
-
-        // Simulate results
-        elClassico.getResults();
-        f1.getResults();
-
-        System.out.println("\n=== Match Result: " + elClassico.getName() + " ===");
-        System.out.println("Outcome: " + elClassico.getOutcome());
-
-        System.out.println("\n=== Race Result: " + f1.getName() + " ===");
-        for (int i = 0; i < f1.getParticipants().size(); i++) {
-            System.out.printf("P%d: %s (score: %d)%n", i + 1,
-                    f1.getParticipants().get(i).getName(),
-                    f1.getParticipants().get(i).getScore());
-        }
-
-        // Evaluate bets
-        System.out.println("\n=== Settlement ===");
-        for (PlacedBet placed : john.getBets()) {
-            boolean won = placed.getBet().evaluate();
-            double payout = won ? placed.getAmount() * placed.getOdds() : 0;
-            System.out.printf("%s - Bet ID %d: %s | Payout: %.2f%n",
-                    john.getName(), placed.getBet().getId(), won ? "WON" : "LOST", payout);
-        }
-        for (PlacedBet placed : jane.getBets()) {
-            boolean won = placed.getBet().evaluate();
-            double payout = won ? placed.getAmount() * placed.getOdds() : 0;
-            System.out.printf("%s - Bet ID %d: %s | Payout: %.2f%n",
-                    jane.getName(), placed.getBet().getId(), won ? "WON" : "LOST", payout);
+        System.out.println("\n=== FINAL STANDINGS ===");
+        for (Participant participant : worldCup.getParticipants()) {
+            System.out.println(participant);
         }
     }
 }
