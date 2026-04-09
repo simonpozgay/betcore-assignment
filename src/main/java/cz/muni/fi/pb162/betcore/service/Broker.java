@@ -47,6 +47,16 @@ public class Broker implements BettingService {
         return MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE;
     }
 
+    public Map<AbstractBet, Double> getFilteredOffers(Event event, Class<?> filter) {
+        Map<AbstractBet, Double> result = new HashMap<>();
+        for (Map.Entry<AbstractBet, Double> bet : getCurrentOffers(event).entrySet()) {
+            if (bet.getKey().getClass() == filter) {
+                result.put(bet.getKey(), bet.getValue());
+            }
+        }
+        return result;
+    }
+
     public void updateEventOdds(Event event) {
         HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
         currentOffers.get(event).logCurrentOffers();
