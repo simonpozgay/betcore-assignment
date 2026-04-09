@@ -53,18 +53,13 @@ public class PlacementBet extends AbstractBet {
     @Override
     public boolean evaluate() {
         List<Participant> standings = new ArrayList<>(event.getParticipants());
-        standings.sort(Comparator.comparingInt(Participant::getScore));
         int actualPosition = standings.indexOf(participant) + 1;
 
-        switch (placementType) {
-            case EXACT_PLACE:
-                return actualPosition == position;
-            case BETTER_THAN:
-                return actualPosition < position;
-            case WORSE_THAN:
-                return actualPosition > position;
-            default:
-                return false;
-        }
+        return switch (placementType) {
+            case EXACT_PLACE -> actualPosition == position;
+            case BETTER_THAN -> actualPosition < position;
+            case WORSE_THAN -> actualPosition > position;
+            default -> false;
+        };
     }
 }

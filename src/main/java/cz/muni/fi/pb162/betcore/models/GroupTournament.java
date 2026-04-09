@@ -19,7 +19,7 @@ public class GroupTournament extends Event {
         List<Participant> allParticipants = getParticipants();
 
         for (int participant1Index = 0; participant1Index < allParticipants.size(); ++participant1Index) {
-            for (int participant2Index = participant1Index; participant2Index < allParticipants.size(); ++participant2Index) {
+            for (int participant2Index = participant1Index + 1; participant2Index < allParticipants.size(); ++participant2Index) {
                 Match matchToAdd = new Match(allParticipants.get(participant1Index),
                                              allParticipants.get(participant2Index),
                                              allowsDraw, scoringFormat);
