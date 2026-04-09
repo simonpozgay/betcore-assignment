@@ -41,6 +41,16 @@ public class PlacementBet extends AbstractBet {
     }
 
     @Override
+    public String toString() {
+        String label = switch (placementType) {
+            case EXACT_PLACE -> participant.getName() + " P" + position;
+            case BETTER_THAN -> participant.getName() + " better than P" + position;
+            case WORSE_THAN -> participant.getName() + " worse than P" + position;
+        };
+        return super.toString() + " " + label;
+    }
+
+    @Override
     public boolean evaluate() {
         List<Participant> standings = new ArrayList<>(event.getParticipants());
         standings.sort(Comparator.comparingInt(Participant::getScore));

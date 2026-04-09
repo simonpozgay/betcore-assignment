@@ -24,4 +24,9 @@ public class PlacedBet {
     public int getAmount() {
         return amount;
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s  Odds: %.2f  Amount: %d", bet, odds, amount);
+    }
 }

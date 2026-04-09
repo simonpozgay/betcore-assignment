@@ -41,4 +41,9 @@ public abstract class Event {
     }
 
     public abstract void getResults();
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

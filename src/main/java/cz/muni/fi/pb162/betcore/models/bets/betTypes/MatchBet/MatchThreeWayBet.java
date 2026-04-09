@@ -23,4 +23,14 @@ public class MatchThreeWayBet extends MatchBet {
     public boolean evaluate() {
         return threeWayType == getMatch().getOutcome();
     }
+
+    @Override
+    public String toString() {
+        String outcome = switch (threeWayType) {
+            case HOME_WIN -> getMatch().getParticipants().get(0).getName() + " WIN";
+            case AWAY_WIN -> getMatch().getParticipants().get(1).getName() + " WIN";
+            case DRAW -> "DRAW";
+        };
+        return super.toString() + " " + outcome;
+    }
 }

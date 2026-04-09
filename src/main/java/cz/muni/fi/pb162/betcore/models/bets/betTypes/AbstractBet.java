@@ -20,4 +20,8 @@ public abstract class AbstractBet {
 
     public abstract boolean evaluate();
 
+    @Override
+    public String toString() {
+        return "[ID " + id + "]";
+    }
 }

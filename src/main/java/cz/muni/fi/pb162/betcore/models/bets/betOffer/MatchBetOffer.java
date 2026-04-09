@@ -28,4 +28,9 @@ public class MatchBetOffer extends BetOffer {
             }
         }
     }
+
+    @Override
+    public String toString() {
+        return "Match: " + super.toString();
+    }
 }

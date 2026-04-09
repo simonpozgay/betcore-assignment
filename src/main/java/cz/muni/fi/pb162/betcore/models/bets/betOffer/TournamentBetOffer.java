@@ -19,5 +19,8 @@ public class TournamentBetOffer extends BetOffer {
         }
     }
 
-
+    @Override
+    public String toString() {
+        return "Tournament: " + super.toString();
+    }
 }

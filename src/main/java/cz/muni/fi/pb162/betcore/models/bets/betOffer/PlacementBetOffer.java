@@ -31,4 +31,9 @@ public class PlacementBetOffer extends BetOffer {
             }
         }
     }
+
+    @Override
+    public String toString() {
+        return "Placement: " + super.toString();
+    }
 }

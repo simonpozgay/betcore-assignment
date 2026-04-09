@@ -45,4 +45,9 @@ public abstract class Participant implements Comparable<Participant> {
     public int hashCode() {
         return Objects.hash(name, score);
     }
+
+    @Override
+    public String toString() {
+        return name + " (score: " + score + ")";
+    }
 }

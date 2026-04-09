@@ -29,6 +29,15 @@ public abstract class BetOffer {
         return betOffer;
     }
 
+    protected Event getEvent() {
+        return event;
+    }
+
+    @Override
+    public String toString() {
+        return event.getName() + " (" + betOffer.size() + " bets)";
+    }
+
     public void addBet(AbstractBet option, double odds) {
         betOffer.put(option, odds);
     }

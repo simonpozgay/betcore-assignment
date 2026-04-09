@@ -30,4 +30,8 @@ public class Bettor {
         this.bets.add(bet);
     }
 
+    @Override
+    public String toString() {
+        return name;
+    }
 }
