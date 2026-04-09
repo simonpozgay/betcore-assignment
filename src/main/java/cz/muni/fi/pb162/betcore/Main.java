@@ -1,16 +1,16 @@
 package cz.muni.fi.pb162.betcore;
 
-import cz.muni.fi.pb162.betcore.models.GroupTournament;
-import cz.muni.fi.pb162.betcore.models.Individual;
-import cz.muni.fi.pb162.betcore.models.Match;
-import cz.muni.fi.pb162.betcore.models.Race;
-import cz.muni.fi.pb162.betcore.models.ScoringFormat;
-import cz.muni.fi.pb162.betcore.models.Team;
-import cz.muni.fi.pb162.betcore.models.bets.betOffer.BetOfferHistoryLog;
-import cz.muni.fi.pb162.betcore.models.bets.betTypes.AbstractBet;
-import cz.muni.fi.pb162.betcore.services.Broker;
-import cz.muni.fi.pb162.betcore.models.bets.Bettor;
-import cz.muni.fi.pb162.betcore.models.bets.PlacedBet;
+import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
+import cz.muni.fi.pb162.betcore.model.participant.Individual;
+import cz.muni.fi.pb162.betcore.model.event.Match;
+import cz.muni.fi.pb162.betcore.model.event.Race;
+import cz.muni.fi.pb162.betcore.util.ScoringFormat;
+import cz.muni.fi.pb162.betcore.model.participant.Team;
+import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
+import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
+import cz.muni.fi.pb162.betcore.service.Broker;
+import cz.muni.fi.pb162.betcore.model.account.Bettor;
+import cz.muni.fi.pb162.betcore.model.bet.PlacedBet;
 
 import java.util.*;
 
