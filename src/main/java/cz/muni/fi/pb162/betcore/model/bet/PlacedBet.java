@@ -7,7 +7,7 @@ package cz.muni.fi.pb162.betcore.model.bet;
  */
 public class PlacedBet {
     private final double odds;
-    private final AbstractBet bet;// either 1x2, or finishing order
+    private final AbstractBet bet;
     private final int amount;
 
     public PlacedBet(double odds, AbstractBet bet, int amount) {
