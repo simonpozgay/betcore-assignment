@@ -18,7 +18,7 @@ public class PlacementBet extends AbstractBet {
     private final int position;
     private final PlacementType placementType;
 
-    public PlacementBet(Event event, Participant participant, int position, PlacementType placementType){
+    public PlacementBet(Event event, Participant participant, int position, PlacementType placementType) {
         this.event = event;
         this.participant = participant;
         this.position = position;

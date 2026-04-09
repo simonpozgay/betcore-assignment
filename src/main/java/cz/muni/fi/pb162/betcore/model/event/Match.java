@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author Šimon Požgay
  */
-public class Match extends Event{
+public class Match extends Event {
     private final boolean allowsDraw;
     private final ScoringFormat scoringFormat;
 

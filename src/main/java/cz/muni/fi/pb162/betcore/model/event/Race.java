@@ -12,7 +12,7 @@ import java.util.Collections;
  *
  * @author Šimon Požgay
  */
-public class Race extends Event{
+public class Race extends Event {
     public Race(String name, List<Participant> participants) {
         super(name, participants);
     }

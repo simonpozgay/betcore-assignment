@@ -33,7 +33,7 @@ public interface BettingService {
     /**
      * Returns only the bets of a specific type for the given event.
      *
-     * @param event the event to get offers for
+     * @param event  the event to get offers for
      * @param filter the class of bet to filter by
      * @return map of matching bets to their current odds
      */
@@ -43,8 +43,8 @@ public interface BettingService {
      * Places a bet for a bettor on a specific bet option within an event.
      *
      * @param bettor the person placing the bet
-     * @param event the event being bet on
-     * @param betId the ID of the specific bet option
+     * @param event  the event being bet on
+     * @param betId  the ID of the specific bet option
      * @param amount the amount of money wagered
      */
     void placeBet(Bettor bettor, Event event, int betId, int amount);

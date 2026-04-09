@@ -16,7 +16,7 @@ public class Bettor {
     private final String name;
     private List<PlacedBet> bets;
 
-    public Bettor(String name){
+    public Bettor(String name) {
         this.bets = new ArrayList<>();
         this.name = name;
     }
@@ -25,7 +25,7 @@ public class Bettor {
         return name;
     }
 
-    public List<PlacedBet> getBets(){
+    public List<PlacedBet> getBets() {
         return Collections.unmodifiableList(bets);
     }
 

@@ -8,7 +8,6 @@ import java.util.*;
 /**
  * All the bets for a specific event.
  *
- *
  * @author Sevastian Slavov
  */
 public abstract class BetOffer {
@@ -18,7 +17,7 @@ public abstract class BetOffer {
     private List<BetOfferHistoryLog> offerHistory;
     private int historyId;
 
-    public BetOffer(Event event){
+    public BetOffer(Event event) {
         this.event = event;
         this.betOffer = new HashMap<AbstractBet, Double>();
         this.offerHistory = new ArrayList<>();
@@ -42,7 +41,7 @@ public abstract class BetOffer {
      * Adds a bet option with its initial odds to this offer.
      *
      * @param option the bet to add
-     * @param odds the initial odds for this bet
+     * @param odds   the initial odds for this bet
      */
     public void addBet(AbstractBet option, double odds) {
         betOffer.put(option, odds);

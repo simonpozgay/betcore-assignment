@@ -10,7 +10,7 @@ import cz.muni.fi.pb162.betcore.model.event.Match;
 public class MatchTwoWayBet extends MatchBet {
     private final TwoWayType outcome;
 
-    public MatchTwoWayBet(Match match, TwoWayType outcome){
+    public MatchTwoWayBet(Match match, TwoWayType outcome) {
         super(match);
         this.outcome = outcome;
     }

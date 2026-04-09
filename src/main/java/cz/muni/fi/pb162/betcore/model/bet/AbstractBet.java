@@ -10,8 +10,7 @@ public abstract class AbstractBet implements Bet {
     private static int counter = 0;
     private final int id;
 
-    public AbstractBet()
-    {
+    public AbstractBet() {
         this.id = counter++;
     }
 

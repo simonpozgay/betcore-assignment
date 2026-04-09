@@ -10,7 +10,7 @@ import cz.muni.fi.pb162.betcore.model.event.Match;
 public class MatchThreeWayBet extends MatchBet {
     private final ThreeWayType threeWayType;
 
-    public MatchThreeWayBet(Match match, ThreeWayType threeWayType){
+    public MatchThreeWayBet(Match match, ThreeWayType threeWayType) {
         super(match);
         this.threeWayType = threeWayType;
     }

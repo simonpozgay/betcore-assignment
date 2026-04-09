@@ -10,7 +10,7 @@ public class PlacedBet {
     private final AbstractBet bet;// either 1x2, or finishing order
     private final int amount;
 
-    public PlacedBet(double odds, AbstractBet bet, int amount){
+    public PlacedBet(double odds, AbstractBet bet, int amount) {
         this.odds = odds;
         this.bet = bet;
         this.amount = amount;

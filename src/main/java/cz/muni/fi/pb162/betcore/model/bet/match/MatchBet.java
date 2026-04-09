@@ -11,7 +11,7 @@ import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
 public abstract class MatchBet extends AbstractBet {
     private final Match match;
 
-    public MatchBet(Match match){
+    public MatchBet(Match match) {
         this.match = match;
     }
 

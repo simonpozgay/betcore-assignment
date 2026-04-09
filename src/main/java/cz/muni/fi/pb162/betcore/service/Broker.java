@@ -44,6 +44,7 @@ public class Broker implements BettingService {
     public List<BetOfferHistoryLog> getOfferHistory(Event event) {
         return currentOffers.get(event).getOfferHistory();
     }
+
     // random generation would be replaced with actual odds calculation logic
     private double calculateNewOdds(double currentOdds) {
         return MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE;
@@ -78,6 +79,7 @@ public class Broker implements BettingService {
             }
         }
     }
+
     /**
      * Finds the current odds for a specific bet within an event.
      *
@@ -85,8 +87,7 @@ public class Broker implements BettingService {
      * @param betId the ID of the bet
      * @return the current odds, or {@code -1} if the bet was not found
      */
-    public double getOddsBasedOnId(Event event, int betId)
-    {
+    public double getOddsBasedOnId(Event event, int betId) {
         Map<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
@@ -95,6 +96,7 @@ public class Broker implements BettingService {
         }
         return -1;
     }
+
     /**
      * Finds a bet by its ID within an event's offers.
      *
@@ -102,8 +104,7 @@ public class Broker implements BettingService {
      * @param betId the ID of the bet
      * @return the matching bet, or {@code null} if not found
      */
-    public AbstractBet getAbstractBetBasedOnId(Event event, int betId)
-    {
+    public AbstractBet getAbstractBetBasedOnId(Event event, int betId) {
         Map<AbstractBet, Double> offer = getCurrentOffers(event);
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {

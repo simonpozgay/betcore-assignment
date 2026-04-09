@@ -9,4 +9,5 @@ import java.util.Set;
  *
  * @author Šimon Požgay
  */
-public record BetOfferHistoryLog(int id, EventStatus eventStatus, Set<OfferLog> betOffers) {}
+public record BetOfferHistoryLog(int id, EventStatus eventStatus, Set<OfferLog> betOffers) {
+}
