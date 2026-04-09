@@ -20,7 +20,7 @@ import java.util.List;
 /**
  * @author Sevastian Slavov
  */
-public class Broker {
+public class Broker implements BettingService {
     private static final double MIN_ODDS = 1.1;
     private static final double ODDS_RANGE = 3.9;
     private HashMap<Event, BetOffer> currentOffers = new HashMap<>();

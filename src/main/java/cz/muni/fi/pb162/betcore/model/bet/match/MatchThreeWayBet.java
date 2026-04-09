@@ -27,11 +27,12 @@ public class MatchThreeWayBet extends MatchBet {
     public String toString() {
         String homeParticipant = getMatch().getParticipants().get(0).getName();
         String awayParticipant = getMatch().getParticipants().get(1).getName();
+        Match match = getMatch();
 
         String outcome = switch (threeWayType) {
-            case HOME_WIN -> homeParticipant + " WIN";
-            case AWAY_WIN -> awayParticipant + " WIN";
-            case DRAW -> getMatch() + " DRAW";
+            case HOME_WIN -> match + ": " + homeParticipant + " WIN";
+            case AWAY_WIN -> match + ": " + awayParticipant + " WIN";
+            case DRAW -> match + ": DRAW";
         };
         return super.toString() + " " + outcome;
     }

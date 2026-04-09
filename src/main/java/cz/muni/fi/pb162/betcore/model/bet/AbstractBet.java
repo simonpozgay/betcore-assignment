@@ -4,7 +4,7 @@ package cz.muni.fi.pb162.betcore.model.bet;
  *
  * @author Sevastian Slavov
  */
-public abstract class AbstractBet {
+public abstract class AbstractBet implements Bet {
     // we have this class because we needed an ID field with auto-increment
     private static int counter = 0;
     private final int id;
