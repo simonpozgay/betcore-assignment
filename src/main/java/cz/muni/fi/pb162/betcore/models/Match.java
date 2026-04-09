@@ -55,4 +55,9 @@ public class Match extends Event{
         }
         return ThreeWayType.DRAW;
     }
+
+    @Override
+    public String toString() {
+        return getName();
+    }
 }
