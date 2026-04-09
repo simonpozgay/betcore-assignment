@@ -6,6 +6,12 @@ import cz.muni.fi.pb162.betcore.util.ScoringFormat;
 import java.util.*;
 
 
+/**
+ * A round-robin tournament where every participant plays against every other.
+ * Final standings are determined by accumulated scores from all matches.
+ *
+ * @author Šimon Požgay
+ */
 public class GroupTournament extends Event {
     private final Set<Match> allMatches;
     private final ScoringFormat scoringFormat;

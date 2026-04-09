@@ -1,5 +1,10 @@
 package cz.muni.fi.pb162.betcore.model.bet;
 
+/**
+ * A bet that has been placed by a bettor, capturing the odds at the time of placement.
+ *
+ * @author Sevastian Slavov
+ */
 public class PlacedBet {
     private final double odds;
     private final AbstractBet bet;// either 1x2, or finishing order

@@ -1,6 +1,7 @@
 package cz.muni.fi.pb162.betcore.model.bet;
 
 /**
+ * Base class for all bet types, providing auto-generated unique IDs.
  *
  * @author Sevastian Slavov
  */

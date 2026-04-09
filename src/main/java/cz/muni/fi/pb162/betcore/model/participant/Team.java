@@ -5,6 +5,11 @@ import java.util.Objects;
 import java.util.Set;
 
 
+/**
+ * A participant composed of multiple individual players.
+ *
+ * @author Šimon Požgay
+ */
 public class Team extends Participant {
     private final Set<Individual> players;
 

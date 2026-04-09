@@ -9,6 +9,8 @@ import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementType;
 import java.util.List;
 
 /**
+ * Generates placement bet options for all participants and positions in an event.
+ *
  * @author Sevastian Slavov
  */
 public class PlacementBetOffer extends BetOffer {

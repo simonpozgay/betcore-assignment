@@ -8,6 +8,8 @@ import cz.muni.fi.pb162.betcore.model.bet.match.ThreeWayType;
 import cz.muni.fi.pb162.betcore.model.bet.match.TwoWayType;
 
 /**
+ * Generates bet options for a single match (two-way or three-way depending on draw rules).
+ *
  * @author Sevastian Slavov
  */
 public class MatchBetOffer extends BetOffer {

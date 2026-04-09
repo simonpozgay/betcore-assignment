@@ -18,6 +18,8 @@ import java.util.Map;
 import java.util.List;
 
 /**
+ * Implementation of {@link BettingService} that manages bet offers, odds updates, and bet placement.
+ *
  * @author Sevastian Slavov
  */
 public class Broker implements BettingService {
@@ -76,7 +78,13 @@ public class Broker implements BettingService {
             }
         }
     }
-//    TODO: handle when it returns -1
+    /**
+     * Finds the current odds for a specific bet within an event.
+     *
+     * @param event the event containing the bet
+     * @param betId the ID of the bet
+     * @return the current odds, or {@code -1} if the bet was not found
+     */
     public double getOddsBasedOnId(Event event, int betId)
     {
         HashMap<AbstractBet, Double> offer = getCurrentOffers(event);
@@ -87,7 +95,13 @@ public class Broker implements BettingService {
         }
         return -1;
     }
-//    TODO: handle when it returns null
+    /**
+     * Finds a bet by its ID within an event's offers.
+     *
+     * @param event the event containing the bet
+     * @param betId the ID of the bet
+     * @return the matching bet, or {@code null} if not found
+     */
     public AbstractBet getAbstractBetBasedOnId(Event event, int betId)
     {
         HashMap<AbstractBet, Double> offer = getCurrentOffers(event);

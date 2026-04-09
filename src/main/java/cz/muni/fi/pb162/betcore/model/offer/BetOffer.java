@@ -38,6 +38,12 @@ public abstract class BetOffer {
         return event.getName() + " (" + betOffer.size() + " available bets)";
     }
 
+    /**
+     * Adds a bet option with its initial odds to this offer.
+     *
+     * @param option the bet to add
+     * @param odds the initial odds for this bet
+     */
     public void addBet(AbstractBet option, double odds) {
         betOffer.put(option, odds);
     }
@@ -46,6 +52,9 @@ public abstract class BetOffer {
         return offerHistory;
     }
 
+    /**
+     * Saves a snapshot of the current bet offers and odds to the history log.
+     */
     public void logCurrentOffers() {
         offerHistory.add(new BetOfferHistoryLog(historyId++, event.getStatus(), getOfferLogs()));
     }

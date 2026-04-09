@@ -6,6 +6,11 @@ import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
 
 import java.util.Map;
 
+/**
+ * Combines placement and match bet options for a group tournament.
+ *
+ * @author Šimon Požgay
+ */
 public class TournamentBetOffer extends BetOffer {
     public TournamentBetOffer(GroupTournament event) {
         super(event);

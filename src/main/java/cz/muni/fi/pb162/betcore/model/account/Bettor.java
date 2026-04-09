@@ -8,6 +8,7 @@ import java.util.Collections;
 
 
 /**
+ * Represents a person who places bets on sporting events.
  *
  * @author Sevastian Slavov
  */
@@ -28,6 +29,11 @@ public class Bettor {
         return Collections.unmodifiableList(bets);
     }
 
+    /**
+     * Records a placed bet for this bettor.
+     *
+     * @param bet the placed bet to add
+     */
     public void addBet(PlacedBet bet) {
         this.bets.add(bet);
     }

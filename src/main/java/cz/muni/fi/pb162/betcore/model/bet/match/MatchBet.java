@@ -4,6 +4,7 @@ import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
 
 /**
+ * A bet placed on the outcome of a specific match.
  *
  * @author Sevastian Slavov
  */

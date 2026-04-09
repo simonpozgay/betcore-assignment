@@ -6,6 +6,12 @@ import cz.muni.fi.pb162.betcore.model.participant.Participant;
 import java.util.*;
 
 
+/**
+ * Represents a sporting event with participants and associated bets.
+ * Subclasses define specific event types such as matches, races, or tournaments.
+ *
+ * @author Šimon Požgay
+ */
 public abstract class Event {
     private final String name;
     private EventStatus status;
@@ -39,10 +45,18 @@ public abstract class Event {
         return Collections.unmodifiableSet(allBets);
     }
 
+    /**
+     * Associates a bet with this event.
+     *
+     * @param bet the bet to add
+     */
     public void addBet(AbstractBet bet) {
         allBets.add(bet);
     }
 
+    /**
+     * Simulates and records the results of this event, updating participant scores.
+     */
     public abstract void getResults();
 
     @Override

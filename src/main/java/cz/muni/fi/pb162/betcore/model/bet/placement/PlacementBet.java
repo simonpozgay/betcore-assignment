@@ -8,11 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * A bet on a participant finishing in a specific position (exact, better than, or worse than).
  *
  * @author Sevastian Slavov
  */
-
-
 public class PlacementBet extends AbstractBet {
     private final Event event;
     private final Participant participant;

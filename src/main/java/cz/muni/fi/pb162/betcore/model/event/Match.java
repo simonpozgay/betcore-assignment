@@ -9,6 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/**
+ * A head-to-head event between two participants.
+ * May allow draws depending on the sport.
+ *
+ * @author Šimon Požgay
+ */
 public class Match extends Event{
     private final boolean allowsDraw;
     private final ScoringFormat scoringFormat;
@@ -46,6 +52,11 @@ public class Match extends Event{
         setStatus(EventStatus.FINISHED);
     }
 
+    /**
+     * Determines the match outcome based on current participant scores.
+     *
+     * @return the outcome as a {@link ThreeWayType}
+     */
     public ThreeWayType getOutcome() {
         int homeScore = participants.getFirst().getScore();
         int awayScore = participants.get(1).getScore();

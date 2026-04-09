@@ -3,6 +3,7 @@ package cz.muni.fi.pb162.betcore.model.bet.match;
 import cz.muni.fi.pb162.betcore.model.event.Match;
 
 /**
+ * A match bet with three possible outcomes: home win, away win, or draw.
  *
  * @author Sevastian Slavov
  */
