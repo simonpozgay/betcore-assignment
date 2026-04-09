@@ -62,7 +62,7 @@ public class Main {
         broker.placeBet(bettor2, worldCup, 5, 50);
         broker.updateEventOdds(worldCup);
 
-        System.out.println("\n=== DURING THE MATCH ODDS 1 ===");
+        System.out.println("\n=== DURING THE MATCH ODDS 2 ===");
         for (Map.Entry<AbstractBet, Double> bet : placementBets.entrySet()) {
             System.out.println(bet.getKey() + " ------> " + bet.getValue());
         }
