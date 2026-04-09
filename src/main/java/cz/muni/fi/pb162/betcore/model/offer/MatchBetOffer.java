@@ -20,11 +20,11 @@ public class MatchBetOffer extends BetOffer {
         super(match);
         if (match.allowsDraw()) {
             for (ThreeWayType type : ThreeWayType.values()) {
-                addBet(new MatchThreeWayBet(match, type), MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
+                addBet(new MatchThreeWayBet(match, type), Math.round((MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE) * 100.0) / 100.0);
             }
         } else {
             for (TwoWayType type : TwoWayType.values()) {
-                addBet(new MatchTwoWayBet(match, type), MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
+                addBet(new MatchTwoWayBet(match, type), Math.round((MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE) * 100.0) / 100.0);
             }
         }
     }

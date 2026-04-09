@@ -26,7 +26,7 @@ public class PlacementBetOffer extends BetOffer {
             for (int position = 1; position <= totalParticipants; position++) {
                 for (PlacementType type : PlacementType.values()) {
                     addBet(new PlacementBet(event, participant, position, type),
-                            MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE);
+                            Math.round((MIN_ODDS + RandomUtil.RANDOM.nextDouble() * ODDS_RANGE) * 100.0) / 100.0);
                 }
             }
         }

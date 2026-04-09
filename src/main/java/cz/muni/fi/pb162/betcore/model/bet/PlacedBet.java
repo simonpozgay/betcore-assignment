@@ -23,6 +23,10 @@ public class PlacedBet {
         return amount;
     }
 
+    public double getPayout() {
+        return bet.evaluate() ? Math.round(amount * odds * 100.0) / 100.0 : 0;
+    }
+
     @Override
     public String toString() {
         return String.format("%s  Odds: %.2f  Amount: %d", bet, odds, amount);
