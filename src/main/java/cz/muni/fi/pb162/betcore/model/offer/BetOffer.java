@@ -35,7 +35,7 @@ public abstract class BetOffer {
 
     @Override
     public String toString() {
-        return event.getName() + " (" + betOffer.size() + " bets)";
+        return event.getName() + " (" + betOffer.size() + " available bets)";
     }
 
     public void addBet(AbstractBet option, double odds) {
