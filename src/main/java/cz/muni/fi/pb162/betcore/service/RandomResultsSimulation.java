@@ -6,6 +6,8 @@ import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.util.RandomUtil;
 
+import java.util.Collections;
+
 public class RandomResultsSimulation implements SimulationService {
 
     @Override
@@ -30,7 +32,11 @@ public class RandomResultsSimulation implements SimulationService {
 
     @Override
     public void SimulateResults(Race event) {
-
+        Collections.shuffle(event.getParticipants(), RandomUtil.RANDOM);
+        for (int index = 0; index < event.getParticipants().size(); ++index) {
+            event.getParticipants().get(index).addScore(event.getParticipants().size() - index);
+        }
+        event.setStatus(EventStatus.FINISHED);
     }
 
     @Override
