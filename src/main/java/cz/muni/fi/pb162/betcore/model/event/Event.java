@@ -57,7 +57,6 @@ public abstract class Event {
     /**
      * Simulates and records the results of this event, updating participant scores.
      */
-    public abstract void getResults();
 
     @Override
     public String toString() {
