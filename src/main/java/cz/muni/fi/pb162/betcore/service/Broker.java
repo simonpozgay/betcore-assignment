@@ -4,6 +4,7 @@ import cz.muni.fi.pb162.betcore.model.account.BettorBalance;
 import cz.muni.fi.pb162.betcore.model.event.Event;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Match;
+import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.util.RandomUtil;
 import cz.muni.fi.pb162.betcore.model.account.Bettor;
 import cz.muni.fi.pb162.betcore.model.bet.PlacedBet;
@@ -13,6 +14,7 @@ import cz.muni.fi.pb162.betcore.model.offer.BetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
 import cz.muni.fi.pb162.betcore.model.offer.MatchBetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.PlacementBetOffer;
+import cz.muni.fi.pb162.betcore.model.offer.RaceBetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.TournamentBetOffer;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
@@ -39,6 +41,8 @@ public class Broker implements BettingService {
             currentOffers.put(event, new TournamentBetOffer(tournament));
         } else if (event instanceof Match match) {
             currentOffers.put(event, new MatchBetOffer(match));
+        } else if (event instanceof Race race) {
+            currentOffers.put(event, new RaceBetOffer(race));
         } else {
             currentOffers.put(event, new PlacementBetOffer(event));
         }
