@@ -5,6 +5,7 @@ import cz.muni.fi.pb162.betcore.model.account.BettorBalance;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
 import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementBet;
 import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementType;
+import cz.muni.fi.pb162.betcore.model.bet.race.RaceWithdrawalBet;
 import cz.muni.fi.pb162.betcore.model.event.Event;
 import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
@@ -103,4 +104,13 @@ public interface BettingService {
      * @return list of historical offer snapshots in chronological order
      */
     List<BetOfferHistoryLog> getOfferHistory(Event event);
+
+    /**
+     * Finds a withdrawal bet for a participant in a race.
+     *
+     * @param event the race event
+     * @param participant the participant being bet on
+     * @return matching withdrawal bet, or {@code null} if not found
+     */
+    RaceWithdrawalBet findWithdrawalBet(Event event, Participant participant);
 }

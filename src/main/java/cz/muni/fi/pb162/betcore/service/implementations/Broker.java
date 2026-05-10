@@ -15,6 +15,7 @@ import cz.muni.fi.pb162.betcore.model.offer.BetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
 import cz.muni.fi.pb162.betcore.model.offer.MatchBetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.PlacementBetOffer;
+import cz.muni.fi.pb162.betcore.model.bet.race.RaceWithdrawalBet;
 import cz.muni.fi.pb162.betcore.model.offer.RaceBetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.TournamentBetOffer;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
@@ -64,7 +65,8 @@ public class Broker implements BettingService {
 
     public Map<AbstractBet, Double> getFilteredOffers(Event event, Class<?> filter) {
         Map<AbstractBet, Double> result = new HashMap<>();
-        for (Map.Entry<AbstractBet, Double> bet : getCurrentOffers(event).entrySet()) {
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
+        for (Map.Entry<AbstractBet, Double> bet : offer.entrySet()) {
             if (bet.getKey().getClass() == filter) {
                 result.put(bet.getKey(), bet.getValue());
             }
@@ -103,10 +105,22 @@ public class Broker implements BettingService {
         }
     }
 
+    public RaceWithdrawalBet findWithdrawalBet(Event event, Participant participant) {
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
+        for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
+            if (entry.getKey() instanceof RaceWithdrawalBet withdrawalBet
+                    && withdrawalBet.getParticipant() == participant) {
+                return withdrawalBet;
+            }
+        }
+        return null;
+    }
+
     public PlacementBet findPlacementBet(Event event, Participant participant,
                                          int position, PlacementType placementType) {
-        for (AbstractBet bet : getCurrentOffers(event).keySet()) {
-            if (bet instanceof PlacementBet placementBet
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
+        for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
+            if (entry.getKey() instanceof PlacementBet placementBet
                     && placementBet.getParticipant().equals(participant)
                     && placementBet.getPosition() == position
                     && placementBet.getPlacementType() == placementType) {

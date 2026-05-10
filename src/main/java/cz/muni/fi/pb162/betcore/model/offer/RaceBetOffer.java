@@ -5,6 +5,7 @@ import cz.muni.fi.pb162.betcore.model.bet.race.RaceWithdrawalBet;
 import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -17,10 +18,11 @@ public class RaceBetOffer extends BetOffer {
 
     public RaceBetOffer(Race event) {
         super(event);
+        List<Participant> participants = event.getParticipants();
         Map<AbstractBet, Double> placementBets = new PlacementBetOffer(event).getBetOffer();
         getBetOffer().putAll(placementBets);
 
-        for (Participant participant : event.getParticipants()) {
+        for (Participant participant : participants) {
             addBet(new RaceWithdrawalBet(event, participant), WITHDRAWAL_ODDS);
         }
     }

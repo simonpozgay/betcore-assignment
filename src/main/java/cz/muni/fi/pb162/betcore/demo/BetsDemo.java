@@ -1,4 +1,4 @@
-package cz.muni.fi.pb162.betcore;
+package cz.muni.fi.pb162.betcore.demo;
 
 import cz.muni.fi.pb162.betcore.model.account.Bettor;
 import cz.muni.fi.pb162.betcore.model.account.BettorBalance;
@@ -38,7 +38,7 @@ public class BetsDemo {
         broker.createBetOffer(worldCup);
         broker.createBetOffer(marathon);
 
-        System.out.println("=== HOCKEY MATCH ODDS ===");
+        System.out.println("HOCKEY MATCH ODDS");
         for (Map.Entry<AbstractBet, Double> bet : broker.getCurrentOffers(worldCup).entrySet()) {
             if (bet.getKey() instanceof MatchBet) {
                 broker.setSpecificOdd(worldCup, bet.getKey().getId(), 2.0);
@@ -46,25 +46,25 @@ public class BetsDemo {
             }
         }
 
-        Participant runner = marathon.getParticipants().get(0);
+        Participant runner = marathon.getParticipants().getFirst();
 
         PlacementBet winnerBet = broker.findPlacementBet(marathon, runner,
                 1, PlacementType.EXACT_PLACE);
         PlacementBet topThreeBet = broker.findPlacementBet(marathon, runner,
                 4, PlacementType.BETTER_THAN);
-        RaceWithdrawalBet withdrawalBet = getWithdrawalBet(broker, marathon, runner);
+        RaceWithdrawalBet withdrawalBet = broker.findWithdrawalBet(marathon, runner);
 
         broker.setSpecificOdd(marathon, winnerBet.getId(), 4.5);
         broker.setSpecificOdd(marathon, topThreeBet.getId(), 1.8);
         broker.setSpecificOdd(marathon, withdrawalBet.getId(), 12.0);
 
-        System.out.println("\n=== MARATHON ODDS ===");
+        System.out.println("\nMARATHON ODDS");
         printOdd(broker, marathon, winnerBet);
         printOdd(broker, marathon, topThreeBet);
         printOdd(broker, marathon, withdrawalBet);
 
-        Bettor bettor1 = new Bettor("Sepi");
-        Bettor bettor2 = new Bettor("Ctibor");
+        Bettor bettor1 = new Bettor("Gordon");
+        Bettor bettor2 = new Bettor("Vladko");
 
         broker.placeBet(bettor1, marathon, topThreeBet.getId(), 100);
         broker.placeBet(bettor2, marathon, topThreeBet.getId(), 150);
@@ -74,7 +74,7 @@ public class BetsDemo {
 
         finishMarathon(sportsManager, marathon, runner);
 
-        System.out.println("\n=== MARATHON BETTOR BALANCES ===");
+        System.out.println("\nMARATHON BETTOR BALANCES");
         for (Map.Entry<Bettor, BettorBalance> entry : broker.getBettorBalances(marathon).entrySet()) {
             Bettor bettor = entry.getKey();
             BettorBalance balance = entry.getValue();
@@ -102,17 +102,6 @@ public class BetsDemo {
             }
         }
         throw new IllegalStateException("Marathon was not found.");
-    }
-
-    private static RaceWithdrawalBet getWithdrawalBet(BettingService broker, Race marathon,
-                                                      Participant runner) {
-        for (AbstractBet bet : broker.getCurrentOffers(marathon).keySet()) {
-            if (bet instanceof RaceWithdrawalBet withdrawalBet
-                    && withdrawalBet.getParticipant() == runner) {
-                return withdrawalBet;
-            }
-        }
-        throw new IllegalStateException("Withdrawal bet was not found.");
     }
 
     private static void finishMarathon(SportsManagerService sportsManager, Race marathon,
