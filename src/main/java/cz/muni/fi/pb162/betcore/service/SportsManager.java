@@ -19,7 +19,9 @@ public class SportsManager implements SportsManagerService {
     @Override
     public void AddEvent(Event event) throws IOException {
         List<Event> eventsFromJson = loadJsonEvents();
-        eventsFromJson.add(event);
+        if (!eventsFromJson.contains(event)) {
+            eventsFromJson.add(event);
+        }
         saveJsonEvents(eventsFromJson);
     }
 
