@@ -43,8 +43,9 @@ public class SportsManager implements SportsManagerService {
             return new ArrayList<>();
         }
         try (Reader reader = new FileReader(jsonStorage)) {
-            return gson.fromJson(reader,
+            List<Event> eventsFromJson = gson.fromJson(reader,
                     new TypeToken<List<Event>>() {}.getType());
+            return eventsFromJson == null ? new ArrayList<>() : eventsFromJson;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
