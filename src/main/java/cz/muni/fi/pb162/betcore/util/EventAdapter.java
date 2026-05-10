@@ -5,6 +5,7 @@ import cz.muni.fi.pb162.betcore.model.event.Event;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.model.event.Race;
+import cz.muni.fi.pb162.betcore.model.participant.Participant;
 
 import java.lang.reflect.Type;
 
@@ -12,8 +13,10 @@ public class EventAdapter implements JsonSerializer<Event>,
         JsonDeserializer<Event> {
     private final Gson gson;
 
-    public EventAdapter(){
-        gson = new Gson();
+    public EventAdapter() {
+        gson = new GsonBuilder()
+                .registerTypeAdapter(Participant.class, new ParticipantAdapter())
+                .create();
     }
 
     @Override
