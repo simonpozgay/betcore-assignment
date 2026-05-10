@@ -1,21 +1,27 @@
 package cz.muni.fi.pb162.betcore.service;
 
+import cz.muni.fi.pb162.betcore.model.account.BettorBalance;
 import cz.muni.fi.pb162.betcore.model.event.Event;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.util.RandomUtil;
 import cz.muni.fi.pb162.betcore.model.account.Bettor;
 import cz.muni.fi.pb162.betcore.model.bet.PlacedBet;
+import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementBet;
+import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementType;
 import cz.muni.fi.pb162.betcore.model.offer.BetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
 import cz.muni.fi.pb162.betcore.model.offer.MatchBetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.PlacementBetOffer;
 import cz.muni.fi.pb162.betcore.model.offer.TournamentBetOffer;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
+import cz.muni.fi.pb162.betcore.model.participant.Participant;
 
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Implementation of {@link BettingService} that manages bet offers, odds updates, and bet placement.
@@ -25,7 +31,8 @@ import java.util.List;
 public class Broker implements BettingService {
     private static final double MIN_ODDS = 1.1;
     private static final double ODDS_RANGE = 3.9;
-    private HashMap<Event, BetOffer> currentOffers = new HashMap<>();
+    private final Map<Event, BetOffer> currentOffers = new HashMap<>();
+    private final Set<Bettor> bettors = new LinkedHashSet<>();
 
     public void createBetOffer(Event event) {
         if (event instanceof GroupTournament tournament) {
@@ -80,6 +87,52 @@ public class Broker implements BettingService {
         }
     }
 
+    public void setSpecificOdd(Event event, int betId, double odds) {
+        Map<AbstractBet, Double> offer = getCurrentOffers(event);
+        for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
+            if (entry.getKey().getId() == betId) {
+                currentOffers.get(event).logCurrentOffers();
+                entry.setValue(odds);
+                break;
+            }
+        }
+    }
+
+    public PlacementBet findPlacementBet(Event event, Participant participant,
+                                         int position, PlacementType placementType) {
+        for (AbstractBet bet : getCurrentOffers(event).keySet()) {
+            if (bet instanceof PlacementBet placementBet
+                    && placementBet.getParticipant().equals(participant)
+                    && placementBet.getPosition() == position
+                    && placementBet.getPlacementType() == placementType) {
+                return placementBet;
+            }
+        }
+        return null;
+    }
+
+    public Map<Bettor, BettorBalance> getBettorBalances(Event event) {
+        Map<Bettor, BettorBalance> balances = new HashMap<>();
+
+        for (Bettor bettor : bettors) {
+            int wagered = 0;
+            double payout = 0;
+
+            for (PlacedBet placedBet : bettor.getBets()) {
+                if (belongsToEvent(placedBet, event)) {
+                    wagered += placedBet.getAmount();
+                    payout += placedBet.getPayout();
+                }
+            }
+
+            if (wagered > 0) {
+                balances.put(bettor, new BettorBalance(wagered, Math.round(payout * 100.0) / 100.0));
+            }
+        }
+
+        return balances;
+    }
+
     /**
      * Finds the current odds for a specific bet within an event.
      *
@@ -119,8 +172,13 @@ public class Broker implements BettingService {
         for (Map.Entry<AbstractBet, Double> entry : offer.entrySet()) {
             if (entry.getKey().getId() == betId) {
                 bettor.addBet(new PlacedBet(entry.getValue(), entry.getKey(), amount));
+                bettors.add(bettor);
                 return;
             }
         }
+    }
+
+    private boolean belongsToEvent(PlacedBet placedBet, Event event) {
+        return getCurrentOffers(event).containsKey(placedBet.getBet());
     }
 }
