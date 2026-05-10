@@ -38,6 +38,7 @@ public class RandomResultsSimulation implements SimulationService {
         for (int index = 0; index < event.getParticipants().size(); ++index) {
             participantsCopy.get(index).addScore(event.getParticipants().size() - index);
         }
+        event.sortParticipants();
         event.setStatus(EventStatus.FINISHED);
     }
 
@@ -46,6 +47,7 @@ public class RandomResultsSimulation implements SimulationService {
         for (Match match : event.getAllMatches()) {
             SimulateResults(match);
         }
+        event.sortParticipants();
         event.setStatus(EventStatus.FINISHED);
     }
 }
