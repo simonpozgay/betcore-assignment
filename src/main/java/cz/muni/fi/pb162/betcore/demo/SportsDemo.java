@@ -5,8 +5,8 @@ import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Individual;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
 import cz.muni.fi.pb162.betcore.model.participant.Team;
-import cz.muni.fi.pb162.betcore.service.SportsManager;
-import cz.muni.fi.pb162.betcore.service.SportsManagerService;
+import cz.muni.fi.pb162.betcore.service.implementations.SportsManager;
+import cz.muni.fi.pb162.betcore.service.interfaces.SportsManagerService;
 import cz.muni.fi.pb162.betcore.util.ScoringFormat;
 
 import java.io.IOException;

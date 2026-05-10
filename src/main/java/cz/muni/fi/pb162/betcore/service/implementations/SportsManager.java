@@ -1,4 +1,4 @@
-package cz.muni.fi.pb162.betcore.service;
+package cz.muni.fi.pb162.betcore.service.implementations;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -8,7 +8,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import com.google.gson.Gson;
-import cz.muni.fi.pb162.betcore.util.EventAdapter;
+import cz.muni.fi.pb162.betcore.service.interfaces.SportsManagerService;
+import cz.muni.fi.pb162.betcore.util.adapters.EventAdapter;
 
 public class SportsManager implements SportsManagerService {
 

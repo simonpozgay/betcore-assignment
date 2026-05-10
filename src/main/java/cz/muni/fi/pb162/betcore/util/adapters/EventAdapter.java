@@ -1,4 +1,4 @@
-package cz.muni.fi.pb162.betcore.util;
+package cz.muni.fi.pb162.betcore.util.adapters;
 
 import com.google.gson.*;
 import cz.muni.fi.pb162.betcore.model.event.Event;

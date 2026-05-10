@@ -1,10 +1,11 @@
-package cz.muni.fi.pb162.betcore.service;
+package cz.muni.fi.pb162.betcore.service.implementations;
 
 import cz.muni.fi.pb162.betcore.model.event.EventStatus;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
+import cz.muni.fi.pb162.betcore.service.interfaces.SimulationService;
 import cz.muni.fi.pb162.betcore.util.RandomUtil;
 
 import java.util.*;
