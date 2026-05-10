@@ -9,6 +9,8 @@ import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
 import cz.muni.fi.pb162.betcore.service.BettingService;
+import cz.muni.fi.pb162.betcore.service.RandomResultsSimulation;
+import cz.muni.fi.pb162.betcore.service.SimulationService;
 import cz.muni.fi.pb162.betcore.util.ScoringFormat;
 import cz.muni.fi.pb162.betcore.model.participant.Team;
 import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
@@ -22,6 +24,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         BettingService broker = new Broker();
+        SimulationService simulator = new RandomResultsSimulation();
 
         Team czechia = new Team("Czechia", new HashSet<>());
         Team canada = new Team("Canada", new HashSet<>());
@@ -68,7 +71,7 @@ public class Main {
         }
 
         worldCup.setStatus(EventStatus.FINISHED);
-        worldCup.getResults();
+        simulator.SimulateResults(worldCup);
 
         System.out.println("\n=== BETTING RESULTS ===");
         for (PlacedBet bet : bettor1.getBets()) {

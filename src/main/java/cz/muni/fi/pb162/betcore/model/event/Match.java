@@ -35,23 +35,6 @@ public class Match extends Event {
         return scoringFormat;
     }
 
-    public void getResults() {
-        int winner = RandomUtil.RANDOM.nextInt(allowsDraw ? 0 : 1, 3);
-        int firstAdd, secondAdd;
-        if (winner == 0) {
-            firstAdd = scoringFormat.drawScore();
-            secondAdd = firstAdd;
-        } else {
-            firstAdd = winner == 1 ? getScoringFormat().winScore() : getScoringFormat().lossScore();
-            secondAdd = winner == 2 ? getScoringFormat().winScore() : getScoringFormat().lossScore();
-        }
-
-        participants.getFirst().addScore(firstAdd);
-        participants.get(1).addScore(secondAdd);
-
-        setStatus(EventStatus.FINISHED);
-    }
-
     /**
      * Determines the match outcome based on current participant scores.
      *

@@ -57,7 +57,10 @@ public abstract class Event {
     /**
      * Simulates and records the results of this event, updating participant scores.
      */
-    public abstract void getResults();
+
+    public void sortParticipants() {
+        participants.sort(Comparator.naturalOrder());
+    }
 
     @Override
     public String toString() {

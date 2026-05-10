@@ -15,12 +15,18 @@ import java.util.*;
 public class GroupTournament extends Event {
     private final Set<Match> allMatches;
     private final ScoringFormat scoringFormat;
+    private final boolean allowsDraw;
 
     public GroupTournament(String name, List<Participant> participants, boolean allowsDraw, ScoringFormat scoringFormat) {
         super(name, participants);
         this.scoringFormat = scoringFormat;
+        this.allowsDraw = allowsDraw;
         allMatches = new HashSet<Match>();
         generateAllMatches(allowsDraw);
+    }
+
+    public boolean allowsDraw() {
+        return allowsDraw;
     }
 
     //assumes there are no home/away matches -> just one match for the 2 teams playing against each other
@@ -39,13 +45,5 @@ public class GroupTournament extends Event {
 
     public Set<Match> getAllMatches() {
         return Collections.unmodifiableSet(allMatches);
-    }
-
-    public void getResults() {
-        for (Match match : allMatches) {
-            match.getResults();
-        }
-        participants.sort(Comparator.naturalOrder());
-        setStatus(EventStatus.FINISHED);
     }
 }
