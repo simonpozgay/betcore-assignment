@@ -40,12 +40,4 @@ public class GroupTournament extends Event {
     public Set<Match> getAllMatches() {
         return Collections.unmodifiableSet(allMatches);
     }
-
-    public void getResults() {
-        for (Match match : allMatches) {
-            match.getResults();
-        }
-        participants.sort(Comparator.naturalOrder());
-        setStatus(EventStatus.FINISHED);
-    }
 }

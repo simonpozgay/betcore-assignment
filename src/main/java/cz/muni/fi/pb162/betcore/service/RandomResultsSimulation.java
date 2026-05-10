@@ -4,9 +4,10 @@ import cz.muni.fi.pb162.betcore.model.event.EventStatus;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Match;
 import cz.muni.fi.pb162.betcore.model.event.Race;
+import cz.muni.fi.pb162.betcore.model.participant.Participant;
 import cz.muni.fi.pb162.betcore.util.RandomUtil;
 
-import java.util.Collections;
+import java.util.*;
 
 public class RandomResultsSimulation implements SimulationService {
 
@@ -32,15 +33,19 @@ public class RandomResultsSimulation implements SimulationService {
 
     @Override
     public void SimulateResults(Race event) {
-        Collections.shuffle(event.getParticipants(), RandomUtil.RANDOM);
+        List<Participant> participantsCopy = new ArrayList<>(event.getParticipants());
+        Collections.shuffle(participantsCopy, RandomUtil.RANDOM);
         for (int index = 0; index < event.getParticipants().size(); ++index) {
-            event.getParticipants().get(index).addScore(event.getParticipants().size() - index);
+            participantsCopy.get(index).addScore(event.getParticipants().size() - index);
         }
         event.setStatus(EventStatus.FINISHED);
     }
 
     @Override
     public void SimulateResults(GroupTournament event) {
-
+        for (Match match : event.getAllMatches()) {
+            SimulateResults(match);
+        }
+        event.setStatus(EventStatus.FINISHED);
     }
 }
