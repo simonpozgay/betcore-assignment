@@ -1,5 +1,6 @@
 package cz.muni.fi.pb162.betcore.service;
 
+import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import cz.muni.fi.pb162.betcore.model.event.Event;
 
@@ -7,13 +8,17 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import com.google.gson.Gson;
+import cz.muni.fi.pb162.betcore.util.EventAdapter;
 
 public class SportsManager implements SportsManagerService {
 
     private final Gson gson;
 
     public SportsManager() {
-        gson = new Gson();
+        gson = new GsonBuilder()
+                .setPrettyPrinting()
+                .registerTypeAdapter(Event.class, new EventAdapter())
+                .create();
     }
 
     @Override
@@ -22,6 +27,16 @@ public class SportsManager implements SportsManagerService {
         if (!eventsFromJson.contains(event)) {
             eventsFromJson.add(event);
         }
+        saveJsonEvents(eventsFromJson);
+    }
+
+    @Override
+    public void EditEvent(Event event) throws IOException {
+        List<Event> eventsFromJson = loadJsonEvents();
+        eventsFromJson.replaceAll(
+                currentEvent -> currentEvent.equals(event) ?
+                                       event : currentEvent
+        );
         saveJsonEvents(eventsFromJson);
     }
 
