@@ -32,8 +32,8 @@ public class SportsManager implements SportsManagerService {
     }
 
     @Override
-    public void GetAllEvents() {
-
+    public List<Event> GetAllEvents() throws FileNotFoundException {
+        return loadJsonEvents();
     }
 
     private List<Event> loadJsonEvents() throws FileNotFoundException {
@@ -46,6 +46,18 @@ public class SportsManager implements SportsManagerService {
                     new TypeToken<List<Event>>() {}.getType());
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private void saveJsonEvents(List<Event> events) throws IOException {
+        File jsonStorage = new File(JSON_PATH);
+        jsonStorage.getParentFile().mkdirs();
+        jsonStorage.createNewFile();
+
+        try (Writer writer = new FileWriter(jsonStorage)) {
+            gson.toJson(events,
+                    new TypeToken<List<Event>>() {}.getType(),
+                    writer);
         }
     }
 }

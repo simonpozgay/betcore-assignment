@@ -2,6 +2,7 @@ package cz.muni.fi.pb162.betcore.service;
 
 import cz.muni.fi.pb162.betcore.model.event.Event;
 
+import java.io.FileNotFoundException;
 import java.util.List;
 
 public interface SportsManagerService {
