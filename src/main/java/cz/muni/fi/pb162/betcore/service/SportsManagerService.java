@@ -9,6 +9,7 @@ import java.util.List;
 public interface SportsManagerService {
     String JSON_PATH = "src/main/resources/data/events.json";
     void AddEvent(Event event) throws IOException;
+    void EditEvent(Event event) throws IOException;
     void DeleteEvent(Event event) throws IOException;
     List<Event> GetAllEvents() throws FileNotFoundException;
 }
