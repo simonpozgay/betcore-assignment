@@ -17,18 +17,17 @@ public class SportsManager implements SportsManagerService {
     }
 
     @Override
-    public void AddEvent(Event event) {
-        List<Event> eventsFromJson = gson.f
+    public void AddEvent(Event event) throws IOException {
+        List<Event> eventsFromJson = loadJsonEvents();
+        eventsFromJson.add(event);
+        saveJsonEvents(eventsFromJson);
     }
 
     @Override
-    public void EditEvent(Event event) {
-
-    }
-
-    @Override
-    public void DeleteEvent(Event event) {
-
+    public void DeleteEvent(Event event) throws IOException {
+        List<Event> eventsFromJson = loadJsonEvents();
+        eventsFromJson.remove(event);
+        saveJsonEvents(eventsFromJson);
     }
 
     @Override
