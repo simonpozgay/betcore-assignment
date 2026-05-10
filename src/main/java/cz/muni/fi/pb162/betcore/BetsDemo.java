@@ -12,10 +12,10 @@ import cz.muni.fi.pb162.betcore.model.event.EventStatus;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
-import cz.muni.fi.pb162.betcore.service.BettingService;
-import cz.muni.fi.pb162.betcore.service.Broker;
-import cz.muni.fi.pb162.betcore.service.SportsManager;
-import cz.muni.fi.pb162.betcore.service.SportsManagerService;
+import cz.muni.fi.pb162.betcore.service.implementations.Broker;
+import cz.muni.fi.pb162.betcore.service.implementations.SportsManager;
+import cz.muni.fi.pb162.betcore.service.interfaces.BettingService;
+import cz.muni.fi.pb162.betcore.service.interfaces.SportsManagerService;
 
 import java.util.List;
 import java.util.Map;
@@ -26,11 +26,11 @@ import java.util.Map;
  * @author Sevastian Slavov
  */
 public class BetsDemo {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         SportsManagerService sportsManager = new SportsManager();
         BettingService broker = new Broker();
 
-        List<Event> events = sportsManager.getAllEvents();
+        List<Event> events = sportsManager.GetAllEvents();
 
         GroupTournament worldCup = getWorldCup(events);
         Race marathon = getMarathon(events);
@@ -116,7 +116,7 @@ public class BetsDemo {
     }
 
     private static void finishMarathon(SportsManagerService sportsManager, Race marathon,
-                                       Participant selectedRunner) {
+                                       Participant selectedRunner) throws java.io.IOException {
         int betterPlaced = 0;
 
         for (Participant participant : marathon.getParticipants()) {
@@ -132,7 +132,7 @@ public class BetsDemo {
 
         marathon.sortParticipants();
         marathon.setStatus(EventStatus.FINISHED);
-        sportsManager.editEvent(marathon);
+        sportsManager.EditEvent(marathon);
     }
 
     private static void printOdd(BettingService broker, Event event, AbstractBet bet) {

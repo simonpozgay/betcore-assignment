@@ -20,9 +20,8 @@ public class Match extends Event {
     private final ScoringFormat scoringFormat;
 
     public Match(Participant participant1, Participant participant2, boolean allowsDraw, ScoringFormat scoringFormat) {
-        String matchName = participant1.getName() + " vs. " + participant2.getName();
-        List<Participant> participantList = new ArrayList<Participant>(List.of(participant1, participant2));
-        super(matchName, participantList);
+        super(participant1.getName() + " vs. " + participant2.getName(),
+                new ArrayList<>(List.of(participant1, participant2)));
         this.allowsDraw = allowsDraw;
         this.scoringFormat = scoringFormat;
     }

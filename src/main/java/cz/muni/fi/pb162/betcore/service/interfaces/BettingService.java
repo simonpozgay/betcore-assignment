@@ -1,4 +1,4 @@
-package cz.muni.fi.pb162.betcore.service;
+package cz.muni.fi.pb162.betcore.service.interfaces;
 
 import cz.muni.fi.pb162.betcore.model.account.Bettor;
 import cz.muni.fi.pb162.betcore.model.account.BettorBalance;
