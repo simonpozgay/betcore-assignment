@@ -16,7 +16,7 @@ public abstract class Event {
     private final String name;
     private EventStatus status;
     protected final List<Participant> participants;
-    private final Set<AbstractBet> allBets;
+    private transient final Set<AbstractBet> allBets;
 
     protected Event(String name, List<Participant> participants) {
         this.name = name;
