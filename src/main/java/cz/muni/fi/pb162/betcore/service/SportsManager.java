@@ -1,7 +1,10 @@
 package cz.muni.fi.pb162.betcore.service;
 
+import com.google.gson.reflect.TypeToken;
 import cz.muni.fi.pb162.betcore.model.event.Event;
 
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 import com.google.gson.Gson;
 
@@ -31,5 +34,18 @@ public class SportsManager implements SportsManagerService {
     @Override
     public void GetAllEvents() {
 
+    }
+
+    private List<Event> loadJsonEvents() throws FileNotFoundException {
+        File jsonStorage = new File(JSON_PATH);
+        if (!jsonStorage.exists()) {
+            return new ArrayList<>();
+        }
+        try (Reader reader = new FileReader(jsonStorage)) {
+            return gson.fromJson(reader,
+                    new TypeToken<List<Event>>() {}.getType());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
