@@ -2,9 +2,12 @@ package cz.muni.fi.pb162.betcore.service;
 
 import cz.muni.fi.pb162.betcore.model.event.Event;
 
+import java.util.List;
+
 public interface SportsManagerService {
-    void AddEvent(Event event);
-    void EditEvent(Event event);
-    void DeleteEvent(Event event);
-    void GetAllEvents();
+    String JSON_PATH = "src/main/resources/data/events.json";
+    void addEvent(Event event);
+    void editEvent(Event event);
+    void deleteEvent(Event event);
+    List<Event> getAllEvents();
 }
