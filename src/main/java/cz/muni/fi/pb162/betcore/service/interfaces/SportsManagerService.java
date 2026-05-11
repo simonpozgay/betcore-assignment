@@ -12,4 +12,5 @@ public interface SportsManagerService {
     void EditEvent(Event event) throws IOException;
     void DeleteEvent(Event event) throws IOException;
     List<Event> GetAllEvents() throws FileNotFoundException;
+    Event GetEventByName(String eventName);
 }
