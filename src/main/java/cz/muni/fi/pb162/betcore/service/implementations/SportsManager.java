@@ -53,6 +53,17 @@ public class SportsManager implements SportsManagerService {
         return loadJsonEvents();
     }
 
+    @Override
+    public Event GetEventByName(String eventName) throws FileNotFoundException {
+        List<Event> eventsFromJson = loadJsonEvents();
+        for (Event event : eventsFromJson) {
+            if (event.getName().equals(eventName)) {
+                return event;
+            }
+        }
+        return null;
+    }
+
     private List<Event> loadJsonEvents() throws FileNotFoundException {
         File jsonStorage = new File(JSON_PATH);
         if (!jsonStorage.exists()) {
