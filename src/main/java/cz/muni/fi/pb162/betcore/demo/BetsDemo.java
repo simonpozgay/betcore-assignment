@@ -32,8 +32,12 @@ public class BetsDemo {
 
         List<Event> events = sportsManager.GetAllEvents();
 
-        GroupTournament worldCup = getWorldCup(events);
-        Race marathon = getMarathon(events);
+        GroupTournament worldCup = (GroupTournament) sportsManager.GetEventByName("MS v hokeji");
+        Race marathon = (Race) sportsManager.GetEventByName("Prazsky maraton");
+
+        if (worldCup == null || marathon == null) {
+            throw new IllegalStateException("Invalid json data");
+        }
 
         broker.createBetOffer(worldCup);
         broker.createBetOffer(marathon);
@@ -84,24 +88,6 @@ public class BetsDemo {
                     + ", payout: " + balance.payout()
                     + ", profit: " + balance.profit());
         }
-    }
-
-    private static GroupTournament getWorldCup(List<Event> events) {
-        for (Event event : events) {
-            if (event instanceof GroupTournament worldCup) {
-                return worldCup;
-            }
-        }
-        throw new IllegalStateException("World cup was not found.");
-    }
-
-    private static Race getMarathon(List<Event> events) {
-        for (Event event : events) {
-            if (event instanceof Race marathon) {
-                return marathon;
-            }
-        }
-        throw new IllegalStateException("Marathon was not found.");
     }
 
     private static void finishMarathon(SportsManagerService sportsManager, Race marathon,
