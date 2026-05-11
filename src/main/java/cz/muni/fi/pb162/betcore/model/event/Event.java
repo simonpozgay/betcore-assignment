@@ -55,9 +55,8 @@ public abstract class Event {
     }
 
     /**
-     * Simulates and records the results of this event, updating participant scores.
+     * Sorts participants by their current score in descending order.
      */
-
     public void sortParticipants() {
         participants.sort(Comparator.naturalOrder());
     }

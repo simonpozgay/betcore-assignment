@@ -7,6 +7,8 @@ import cz.muni.fi.pb162.betcore.model.participant.Participant;
 
 /**
  * A bet on a race participant not finishing the race.
+ *
+ * @author Sevastian Slavov
  */
 public class RaceWithdrawalBet extends AbstractBet {
     private final Race race;

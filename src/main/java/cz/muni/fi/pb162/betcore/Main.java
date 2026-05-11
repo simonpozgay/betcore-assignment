@@ -66,7 +66,7 @@ public class Main {
         }
 
         worldCup.setStatus(EventStatus.FINISHED);
-        simulator.SimulateResults(worldCup);
+        simulator.simulateResults(worldCup);
 
         System.out.println("\n=== BETTING RESULTS ===");
         for (PlacedBet bet : bettor1.getBets()) {

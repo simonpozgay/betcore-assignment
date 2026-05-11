@@ -10,10 +10,15 @@ import cz.muni.fi.pb162.betcore.util.RandomUtil;
 
 import java.util.*;
 
+/**
+ * Simulates event results using random number generation.
+ *
+ * @author Šimon Požgay
+ */
 public class RandomResultsSimulation implements SimulationService {
 
     @Override
-    public void SimulateResults(Match event) {
+    public void simulateResults(Match event) {
         int winner = RandomUtil.RANDOM.nextInt(event.allowsDraw() ? 0 : 1, 3);
         int firstAdd, secondAdd;
         if (winner == 0) {
@@ -33,7 +38,7 @@ public class RandomResultsSimulation implements SimulationService {
     }
 
     @Override
-    public void SimulateResults(Race event, boolean keepOrder) {
+    public void simulateResults(Race event, boolean keepOrder) {
         List<Participant> participantsCopy = new ArrayList<>(event.getParticipants());
         if (!keepOrder) {
             Collections.shuffle(participantsCopy, RandomUtil.RANDOM);
@@ -46,9 +51,9 @@ public class RandomResultsSimulation implements SimulationService {
     }
 
     @Override
-    public void SimulateResults(GroupTournament event) {
+    public void simulateResults(GroupTournament event) {
         for (Match match : event.getAllMatches()) {
-            SimulateResults(match);
+            simulateResults(match);
         }
         event.sortParticipants();
         event.setStatus(EventStatus.FINISHED);

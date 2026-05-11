@@ -33,10 +33,10 @@ public class BetsDemo {
         BettingService broker = new Broker();
         SimulationService simulator = new RandomResultsSimulation();
 
-        List<Event> events = sportsManager.GetAllEvents();
+        List<Event> events = sportsManager.getAllEvents();
 
-        GroupTournament worldCup = (GroupTournament) sportsManager.GetEventByName("MS v hokeji");
-        Race marathon = (Race) sportsManager.GetEventByName("Prazsky maraton");
+        GroupTournament worldCup = (GroupTournament) sportsManager.getEventByName("MS v hokeji");
+        Race marathon = (Race) sportsManager.getEventByName("Prazsky maraton");
 
         if (worldCup == null || marathon == null) {
             throw new IllegalStateException("Invalid json data");
@@ -79,7 +79,7 @@ public class BetsDemo {
         broker.setSpecificOdd(marathon, topThreeBet.getId(), 2.2);
         broker.placeBet(bettor1, marathon, topThreeBet.getId(), 75);
 
-        simulator.SimulateResults(marathon, true);
+        simulator.simulateResults(marathon, true);
 
         System.out.println("\nMARATHON BETTOR BALANCES");
         for (Map.Entry<Bettor, BettorBalance> entry : broker.getBettorBalances(marathon).entrySet()) {
@@ -91,26 +91,6 @@ public class BetsDemo {
                     + ", payout: " + balance.payout()
                     + ", profit: " + balance.profit());
         }
-    }
-
-    private static void finishMarathon(SportsManagerService sportsManager, Race marathon,
-                                       Participant selectedRunner) throws java.io.IOException {
-        int betterPlaced = 0;
-
-        for (Participant participant : marathon.getParticipants()) {
-            if (participant == selectedRunner) {
-                participant.addScore(300);
-            } else if (betterPlaced < 2) {
-                participant.addScore(500 - betterPlaced * 100);
-                betterPlaced++;
-            } else {
-                participant.addScore(100);
-            }
-        }
-
-        marathon.sortParticipants();
-        marathon.setStatus(EventStatus.FINISHED);
-        sportsManager.EditEvent(marathon);
     }
 
     private static void printOdd(BettingService broker, Event event, AbstractBet bet) {
