@@ -13,8 +13,10 @@ import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
 import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
 import cz.muni.fi.pb162.betcore.service.implementations.Broker;
+import cz.muni.fi.pb162.betcore.service.implementations.RandomResultsSimulation;
 import cz.muni.fi.pb162.betcore.service.implementations.SportsManager;
 import cz.muni.fi.pb162.betcore.service.interfaces.BettingService;
+import cz.muni.fi.pb162.betcore.service.interfaces.SimulationService;
 import cz.muni.fi.pb162.betcore.service.interfaces.SportsManagerService;
 
 import java.util.List;
@@ -29,6 +31,7 @@ public class BetsDemo {
     public static void main(String[] args) throws Exception {
         SportsManagerService sportsManager = new SportsManager();
         BettingService broker = new Broker();
+        SimulationService simulator = new RandomResultsSimulation();
 
         List<Event> events = sportsManager.GetAllEvents();
 
@@ -50,7 +53,7 @@ public class BetsDemo {
             }
         }
 
-        Participant runner = marathon.getParticipants().getFirst();
+        Participant runner = marathon.getParticipants().get(2);
 
         PlacementBet winnerBet = broker.findPlacementBet(marathon, runner,
                 1, PlacementType.EXACT_PLACE);
@@ -76,7 +79,7 @@ public class BetsDemo {
         broker.setSpecificOdd(marathon, topThreeBet.getId(), 2.2);
         broker.placeBet(bettor1, marathon, topThreeBet.getId(), 75);
 
-        finishMarathon(sportsManager, marathon, runner);
+        simulator.SimulateResults(marathon, true);
 
         System.out.println("\nMARATHON BETTOR BALANCES");
         for (Map.Entry<Bettor, BettorBalance> entry : broker.getBettorBalances(marathon).entrySet()) {

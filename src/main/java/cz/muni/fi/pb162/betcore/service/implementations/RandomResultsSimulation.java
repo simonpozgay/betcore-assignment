@@ -33,9 +33,11 @@ public class RandomResultsSimulation implements SimulationService {
     }
 
     @Override
-    public void SimulateResults(Race event) {
+    public void SimulateResults(Race event, boolean keepOrder) {
         List<Participant> participantsCopy = new ArrayList<>(event.getParticipants());
-        Collections.shuffle(participantsCopy, RandomUtil.RANDOM);
+        if (!keepOrder) {
+            Collections.shuffle(participantsCopy, RandomUtil.RANDOM);
+        }
         for (int index = 0; index < event.getParticipants().size(); ++index) {
             participantsCopy.get(index).addScore(event.getParticipants().size() - index);
         }
