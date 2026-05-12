@@ -25,7 +25,7 @@ import java.util.Map;
 /**
  * Demo for bookmaker and bettor interactions.
  *
- * @author Sevastian Slavov
+ * @author Sevastian Slavov, Šimon Požgay
  */
 public class BetsDemo {
     public static void main(String[] args) throws Exception {
