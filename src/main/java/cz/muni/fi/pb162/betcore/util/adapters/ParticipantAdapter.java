@@ -14,6 +14,11 @@ import cz.muni.fi.pb162.betcore.model.participant.Team;
 
 import java.lang.reflect.Type;
 
+/**
+ * Gson adapter for serialization and deserialization of {@link Participant} subtypes.
+ *
+ * @author Šimon Požgay
+ */
 public class ParticipantAdapter implements JsonSerializer<Participant>, JsonDeserializer<Participant> {
     private final Gson gson;
 

@@ -9,6 +9,11 @@ import cz.muni.fi.pb162.betcore.model.participant.Participant;
 
 import java.lang.reflect.Type;
 
+/**
+ * Gson adapter for serialization and deserialization of {@link Event} subtypes.
+ *
+ * @author Šimon Požgay
+ */
 public class EventAdapter implements JsonSerializer<Event>,
         JsonDeserializer<Event> {
     private final Gson gson;

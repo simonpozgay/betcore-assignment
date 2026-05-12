@@ -11,6 +11,11 @@ import com.google.gson.Gson;
 import cz.muni.fi.pb162.betcore.service.interfaces.SportsManagerService;
 import cz.muni.fi.pb162.betcore.util.adapters.EventAdapter;
 
+/**
+ * Implements {@link SportsManagerService} with JSON file-based persistence.
+ *
+ * @author Šimon Požgay
+ */
 public class SportsManager implements SportsManagerService {
 
     private final Gson gson;
@@ -23,7 +28,7 @@ public class SportsManager implements SportsManagerService {
     }
 
     @Override
-    public void AddEvent(Event event) throws IOException {
+    public void addEvent(Event event) throws IOException {
         List<Event> eventsFromJson = loadJsonEvents();
         if (!eventsFromJson.contains(event)) {
             eventsFromJson.add(event);
@@ -32,7 +37,7 @@ public class SportsManager implements SportsManagerService {
     }
 
     @Override
-    public void EditEvent(Event event) throws IOException {
+    public void editEvent(Event event) throws IOException {
         List<Event> eventsFromJson = loadJsonEvents();
         eventsFromJson.replaceAll(
                 currentEvent -> currentEvent.equals(event) ?
@@ -42,15 +47,26 @@ public class SportsManager implements SportsManagerService {
     }
 
     @Override
-    public void DeleteEvent(Event event) throws IOException {
+    public void deleteEvent(Event event) throws IOException {
         List<Event> eventsFromJson = loadJsonEvents();
         eventsFromJson.remove(event);
         saveJsonEvents(eventsFromJson);
     }
 
     @Override
-    public List<Event> GetAllEvents() throws FileNotFoundException {
+    public List<Event> getAllEvents() throws FileNotFoundException {
         return loadJsonEvents();
+    }
+
+    @Override
+    public Event getEventByName(String eventName) throws FileNotFoundException {
+        List<Event> eventsFromJson = loadJsonEvents();
+        for (Event event : eventsFromJson) {
+            if (event.getName().equals(eventName)) {
+                return event;
+            }
+        }
+        return null;
     }
 
     private List<Event> loadJsonEvents() throws FileNotFoundException {

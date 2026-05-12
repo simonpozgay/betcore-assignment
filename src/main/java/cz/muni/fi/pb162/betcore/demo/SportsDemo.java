@@ -14,6 +14,11 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
+/**
+ * Demo for sports manager interactions: creates events and persists them.
+ *
+ * @author Šimon Požgay
+ */
 public class SportsDemo {
     public static void main(String[] args) throws IOException {
         SportsManagerService manager = new SportsManager();
@@ -43,7 +48,7 @@ public class SportsDemo {
                         competitor3, competitor4, competitor5)));
 
 
-        manager.AddEvent(worldCup);
-        manager.AddEvent(pragueMarathon);
+        manager.addEvent(worldCup);
+        manager.addEvent(pragueMarathon);
     }
 }
