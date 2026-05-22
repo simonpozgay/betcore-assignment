@@ -16,7 +16,7 @@ public abstract class Event {
     private final String name;
     private EventStatus status;
     protected final List<Participant> participants;
-    private final Set<AbstractBet> allBets;
+    private transient final Set<AbstractBet> allBets;
 
     protected Event(String name, List<Participant> participants) {
         this.name = name;
@@ -55,9 +55,23 @@ public abstract class Event {
     }
 
     /**
-     * Simulates and records the results of this event, updating participant scores.
+     * Sorts participants by their current score in descending order.
      */
-    public abstract void getResults();
+    public void sortParticipants() {
+        participants.sort(Comparator.naturalOrder());
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Event event)) return false;
+        return name.equals(event.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name.hashCode();
+    }
 
     @Override
     public String toString() {

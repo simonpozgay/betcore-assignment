@@ -5,6 +5,7 @@ import cz.muni.fi.pb162.betcore.model.participant.Participant;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -50,6 +51,7 @@ public class PlacementBet extends AbstractBet {
     @Override
     public boolean evaluate() {
         List<Participant> standings = new ArrayList<>(event.getParticipants());
+        standings.sort(Comparator.naturalOrder());
         int actualPosition = standings.indexOf(participant) + 1;
 
         return switch (placementType) {

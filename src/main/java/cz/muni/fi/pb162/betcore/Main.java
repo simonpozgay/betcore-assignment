@@ -1,19 +1,16 @@
 package cz.muni.fi.pb162.betcore;
 
-import cz.muni.fi.pb162.betcore.model.bet.Bet;
 import cz.muni.fi.pb162.betcore.model.bet.placement.PlacementBet;
 import cz.muni.fi.pb162.betcore.model.event.EventStatus;
 import cz.muni.fi.pb162.betcore.model.event.GroupTournament;
-import cz.muni.fi.pb162.betcore.model.participant.Individual;
-import cz.muni.fi.pb162.betcore.model.event.Match;
-import cz.muni.fi.pb162.betcore.model.event.Race;
 import cz.muni.fi.pb162.betcore.model.participant.Participant;
-import cz.muni.fi.pb162.betcore.service.BettingService;
+import cz.muni.fi.pb162.betcore.service.interfaces.BettingService;
+import cz.muni.fi.pb162.betcore.service.implementations.RandomResultsSimulation;
+import cz.muni.fi.pb162.betcore.service.interfaces.SimulationService;
 import cz.muni.fi.pb162.betcore.util.ScoringFormat;
 import cz.muni.fi.pb162.betcore.model.participant.Team;
-import cz.muni.fi.pb162.betcore.model.offer.BetOfferHistoryLog;
 import cz.muni.fi.pb162.betcore.model.bet.AbstractBet;
-import cz.muni.fi.pb162.betcore.service.Broker;
+import cz.muni.fi.pb162.betcore.service.implementations.Broker;
 import cz.muni.fi.pb162.betcore.model.account.Bettor;
 import cz.muni.fi.pb162.betcore.model.bet.PlacedBet;
 
@@ -22,6 +19,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         BettingService broker = new Broker();
+        SimulationService simulator = new RandomResultsSimulation();
 
         Team czechia = new Team("Czechia", new HashSet<>());
         Team canada = new Team("Canada", new HashSet<>());
@@ -68,7 +66,7 @@ public class Main {
         }
 
         worldCup.setStatus(EventStatus.FINISHED);
-        worldCup.getResults();
+        simulator.simulateResults(worldCup);
 
         System.out.println("\n=== BETTING RESULTS ===");
         for (PlacedBet bet : bettor1.getBets()) {
